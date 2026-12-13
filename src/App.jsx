@@ -42,8 +42,8 @@ const translations = {
     englishSkill2: "Direct Stakeholder & Client Collaboration",
     deutschTitle: "Deutsch",
     deutschTag: "B1 CERTIFIED",
-    deutschCert: "GAST DTZ Certificate B1",
-    deutschCourse: "Completed Integration Course at VHS Dresden",
+    deutschCert: "Communication with native speakers in everyday life",
+    deutschCourse: "Active and daily vocabulary expansion",
     pillars: [
       {
         icon: Zap,
@@ -96,29 +96,22 @@ const translations = {
         title: "Vamana & Workwell Dashboards",
         company: "IQness Technologies",
         role: "Frontend Architect",
-        desc: "Workplace management platforms with unified dashboards and visitor tracking.",
-        stack: ["Next.js", "Vite", "React", "MUI", "Radix UI"]
-      },
-      {
-        title: "Swayamvara Matrimony",
-        company: "IQness Technologies",
-        role: "Frontend Architect",
-        desc: "A secure matrimony platform featuring OTP verification and profile management.",
-        stack: ["Next.js", "React", "Tailwind CSS", "Shadcn UI"]
+        desc: "Workplace management platforms with unified dashboards and visitor tracking. Leading frontend architecture for data-driven web application in React and Next.js, I built reusable starter foundations and scalable component libraries with TypeScript, Redux Toolkit, Tailwind CSS, Material UI, and SCSS, while enforcing code health through structured code reviews, automated ESLint and pre-commit checks, unit testing, and mentoring developers.",
+        stack: ["Next.js", "Vite", "React", "MUI", "Radix UI", "Jest"]
       },
       {
         title: "Sessionly",
         company: "Bridge Global",
         role: "Senior Frontend Developer",
-        desc: "An event booking and ticketing platform for live experiences.",
+        desc: "An event booking and ticketing platform for live experiences. Working across Vue, Nuxt, and modern frontend stacks, I built responsive, data-intensive interfaces and scalable UI architectures while partnering with designers, backend engineers, and clients, helping choose suitable tools, and supporting API alignment and cross-stack troubleshooting in agile, remote, and hybrid teams.",
         stack: ["Nuxt", "Vue", "Vuex", "i18n"]
       },
       {
         title: "Valency Retail ERP",
         company: "Bridge Global",
         role: "Senior Frontend Developer",
-        desc: "B2B ERP software for retail operators using complex state management.",
-        stack: ["Angular 7", "NGXS", "RxJS", "Kendo UI"]
+        desc: "B2B ERP software for retail operators, I set up the Angular 7 frontend architecture from scratch, configured reactive store patterns with NgRx, implemented JWT authentication with token-refresh flows, resolved early ecosystem and plugin bottlenecks, and collaborated directly with clients to turn requirements into wireframes and keep the team aligned.",
+        stack: ["Angular 7", "NgRx", "RxJS", "Kendo UI"]
       }
     ],
     footer: "B.Tech • Computer Science & Engineering • 2010 • MG University"
@@ -140,8 +133,8 @@ const translations = {
     englishSkill2: "Direkte Zusammenarbeit mit Stakeholdern & Kunden",
     deutschTitle: "Deutsch",
     deutschTag: "B1 ZERTIFIZIERT",
-    deutschCert: "GAST-DTZ-Zertifikat B1",
-    deutschCourse: "Integrationskurs an der VHS Dresden erfolgreich absolviert",
+    deutschCert: "Direkte Kommunikation mit Muttersprachlern im Alltag",
+    deutschCourse: "Aktive und tägliche Wortschatzerweiterung",
     pillars: [
       {
         icon: Zap,
@@ -194,28 +187,21 @@ const translations = {
         title: "Vamana & Workwell Dashboards",
         company: "IQness Technologies",
         role: "Frontend-Architekt",
-        desc: "Plattformen für Arbeitsplatzmanagement mit einheitlichen Dashboards und Besucher-Tracking.",
+        desc: "Plattformen für das Workplace-Management mit einheitlichen Dashboards und Besucherverfolgung. Als verantwortlicher Frontend-Architekt für eine datenintensive Webanwendung auf Basis von React und Next.js entwickelte ich wiederverwendbare Starter-Grundlagen sowie skalierbare Komponentenbibliotheken mit TypeScript, Redux Toolkit, Tailwind CSS, Material UI und SCSS. Gleichzeitig sicherte ich die langfristige Codequalität durch strukturierte Code-Reviews, automatisierte ESLint- und Pre-Commit-Prüfungen, Unit-Tests sowie das Mentoring von Entwicklern.",
         stack: ["Next.js", "Vite", "React", "MUI", "Radix UI"]
-      },
-      {
-        title: "Swayamvara Matrimony",
-        company: "IQness Technologies",
-        role: "Frontend-Architekt",
-        desc: "Eine sichere Heiratsplattform mit OTP-Verifizierung und Profilmanagement.",
-        stack: ["Next.js", "React", "Tailwind CSS", "Shadcn UI"]
       },
       {
         title: "Sessionly",
         company: "Bridge Global",
         role: "Senior Frontend Developer",
-        desc: "Eine Plattform für Event-Buchung und Ticketing für Live-Erlebnisse.",
+        desc: "Eine Event-Buchungs- und Ticketing-Plattform für Live-Erlebnisse. Durch meine Arbeit mit Vue, Nuxt und modernen Frontend-Stacks entwickelte ich responsive, datenintensive Benutzeroberflächen und skalierbare UI-Architekturen. Dabei arbeitete ich eng mit Designern, Backend-Entwicklern und Kunden zusammen, unterstützte bei der Auswahl geeigneter Tools und sorgte in agilen, Remote- und hybriden Teams für eine reibungslose API-Abstimmung sowie die systemübergreifende Fehlerbehebung.",
         stack: ["Nuxt", "Vue", "Vuex", "i18n"]
       },
       {
         title: "Valency Retail ERP",
         company: "Bridge Global",
         role: "Senior Frontend Developer",
-        desc: "B2B-ERP-Software für Einzelhandelsbetreiber mit komplexem Zustandsmanagement.",
+        desc: "B2B-ERP-Software für Einzelhandelsbetreiber. Ich baute die Angular-7-Frontend-Architektur von Grund auf neu auf, konfigurierte reaktive Store-Muster mit NgRx, implementierte eine JWT-Authentifizierung inklusive Token-Refresh-Abläufen und löste frühe Engpässe im Ökosystem sowie bei Plugins. Zudem arbeitete ich direkt mit Kunden zusammen, um Anforderungen in Wireframes zu übersetzen und das Team auf einem gemeinsamen Kurs zu halten.",
         stack: ["Angular 7", "NGXS", "RxJS", "Kendo UI"]
       }
     ],
@@ -393,7 +379,7 @@ const SkillBadge = ({ text }) => (
 );
 
 const Header = ({ lang, setLang, sendGaEvent }) => (  
-  <header className="mb-4 flex flex-col md:flex-row items-center md:items-end justify-center gap-4 md:gap-7">
+  <header className="sticky top-0 z-50 mb-4 flex flex-col md:flex-row items-center md:items-end justify-center gap-4 md:gap-7 rounded-lg bg-white px-4 py-3 shadow-sm shadow-slate-300/60 dark:bg-slate-900 dark:shadow-slate-700/60 md:px-6 md:py-4">
     {/* Text Content */}
     <div className="text-center">
       <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-1">
@@ -474,7 +460,7 @@ const TechnicalStack = ({ lang }) => {
       <div className="text-center border border-slate-300 dark:border-slate-700 rounded-lg p-6 bg-white dark:bg-slate-800 hover:shadow-md transition-shadow">
         <h3 className="text-xs uppercase tracking-widest text-blue-600 dark:text-blue-400 font-bold mb-3">{t.coreFrameworks}</h3>
         <div className="flex flex-wrap gap-2 justify-center">
-          {["React", "Vue 2", "Angular", "TypeScript", "Next.js", "Nuxt", "Vite"].map(s => <SkillBadge key={s} text={s} />)}
+          {["React", "Vue 2", "Angular", "TypeScript", "Jest", "Next.js", "Nuxt", "Vite"].map(s => <SkillBadge key={s} text={s} />)}
         </div>
       </div>
       <div className="text-center border border-slate-300 dark:border-slate-700 rounded-lg p-6 bg-white dark:bg-slate-800 hover:shadow-md transition-shadow">
