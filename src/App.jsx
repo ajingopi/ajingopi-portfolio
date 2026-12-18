@@ -15,7 +15,11 @@ import {
   Languages,
   Database,
   Zap,
-  Download
+  Download,
+  Code2,
+  FolderKanban,
+  Menu,
+  X
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import ReactGA from 'react-ga4'
@@ -177,7 +181,7 @@ const translations = {
       "Strategischer Frontend-Architekt mit über einem Jahrzehnt Erfahrung in der Überbrückung der Kluft zwischen komplexen Kundenanforderungen und leistungsstarker technischer Ausführung.",
       "Mein Ansatz geht über die Standardentwicklung hinaus; ich spezialisiere mich auf die Etablierung robuster Engineering-Kulturen durch automatisierte Standards (Husky, Linting), strenge Peer-Reviews und eine 'test-like-a-QA'-Denkweise, die Regressionszyklen drastisch reduziert.",
       "Von meinen Führungsanfängen bei Bridge Global bis zu meiner aktuellen architektonischen Rolle bei IQness habe ich die Kunst beherrscht, praktische Entwicklung mit technischer Mentorschaft zu balancieren.",
-      "Ich liefere nicht nur Features – ich verwalte die gesamte Lieferpipeline: von der Analyse von Kundenanforderungen und der Bereitstellung präziser Schätzungen bis zur Führung von Teams durch die Nuancen der KI-unterstützten Entwicklung.",
+      "Ich liefere nicht nur Features - ich verwalte die gesamte Lieferpipeline: von der Analyse von Kundenanforderungen und der Bereitstellung präziser Schätzungen bis zur Führung von Teams durch die Nuancen der KI-unterstützten Entwicklung.",
       "Ich stelle sicher, dass während KI unsere Geschwindigkeit beschleunigt, meine architektonische Überwachung die Code-Integrität und bewährten Praktiken aufrechterhält, die 'unerfahrenheit-getriebene' Bugs verhindern."
     ],
     projectsTitle: "Ausgewählte Projekte & Fallstudien",
@@ -378,8 +382,69 @@ const SkillBadge = ({ text }) => (
   </span>
 );
 
-const Header = ({ lang, setLang, sendGaEvent }) => (  
-  <header className="sticky top-0 z-50 mb-4 flex flex-col md:flex-row items-center md:items-end justify-center gap-4 md:gap-7 rounded-lg bg-white px-4 py-3 shadow-sm shadow-slate-300/60 dark:bg-slate-900 dark:shadow-slate-700/60 md:px-6 md:py-4">
+const Header = ({ lang, setLang, sendGaEvent, activeTab, setActiveTab }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+  <header className="relative mb-4 flex flex-col rounded-lg bg-white px-4 py-3 shadow-sm shadow-slate-300/60 dark:bg-slate-900 dark:shadow-slate-700/60 sm:sticky sm:top-0 sm:z-50 md:px-6 md:py-4">
+    <button
+      type="button"
+      onClick={() => setMenuOpen((isOpen) => !isOpen)}
+      aria-label={menuOpen ? (lang === "DE" ? "Menü schließen" : "Close menu") : (lang === "DE" ? "Menü öffnen" : "Open menu")}
+      aria-expanded={menuOpen}
+      aria-controls="portfolio-tabs"
+      className="absolute right-4 top-3 z-10 inline-flex cursor-pointer items-center justify-center rounded-md p-2 text-slate-700 transition hover:bg-slate-100 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-blue-400 sm:hidden"
+    >
+      {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+    </button>
+    <div
+      className={`order-1 grid overflow-hidden transition-all duration-300 ease-in-out sm:order-2 sm:mt-3 sm:grid-rows-[1fr] sm:overflow-visible sm:opacity-100 sm:transition-none sm:visible ${
+        menuOpen
+          ? "visible mt-10 grid-rows-[1fr] opacity-100"
+          : "invisible mt-0 grid-rows-[0fr] opacity-0"
+      }`}
+    >
+      <nav
+        id="portfolio-tabs"
+        className="mx-auto grid min-h-0 w-full max-w-full grid-cols-1 items-stretch gap-1 overflow-hidden px-0 py-1 sm:flex sm:w-fit sm:items-center sm:justify-center sm:gap-2 sm:overflow-visible sm:px-1"
+        aria-label="Portfolio sections"
+        role="tablist"
+      >
+        {[
+          { id: "skills", label: lang === "DE" ? "Fähigkeiten" : "Skills", icon: Code2 },
+          { id: "roles", label: lang === "DE" ? "Rollen & Verantwortung" : "Roles and Responsibilities", icon: Users },
+          { id: "projects", label: lang === "DE" ? "Projekte" : "Projects", icon: FolderKanban }
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab.id}
+            aria-controls={`${tab.id}-panel`}
+            id={`${tab.id}-tab`}
+            onClick={() => {
+              if (activeTab !== tab.id) {
+                sendGaEvent("UI", "Tab Switching", tab.id);
+              }
+              setActiveTab(tab.id);
+              setMenuOpen(false);
+              if (window.scrollY > 0) {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className={`inline-flex w-full min-w-0 cursor-pointer flex-row items-center justify-start gap-2 rounded-md border-0 px-3 py-2 text-left text-xs font-semibold tracking-tight shadow-sm transition-all duration-200 sm:w-auto sm:flex-none sm:justify-center sm:gap-2 sm:rounded-full sm:border sm:whitespace-nowrap sm:px-4 sm:text-sm ${
+              activeTab === tab.id
+                ? "border-blue-200 bg-blue-50 text-blue-600 shadow-blue-100/60 dark:border-blue-800 dark:bg-blue-950/50 dark:text-blue-400"
+                : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-white"
+            }`}
+          >
+            <tab.icon size={16} strokeWidth={2} aria-hidden="true" className="shrink-0" />
+            <span className="min-w-0">{tab.label}</span>
+          </button>
+        ))}
+      </nav>
+    </div>
+    <div className="order-2 flex flex-col items-center justify-center gap-4 md:flex-row md:items-end md:gap-7 sm:order-1">
     {/* Text Content */}
     <div className="text-center">
       <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-1">
@@ -392,7 +457,7 @@ const Header = ({ lang, setLang, sendGaEvent }) => (
         <span className="text-slate-400">•</span>
         <a href="https://linkedin.com/in/ajingopi" className="hover:text-blue-600 transition-colors" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <span className="text-slate-400">•</span>
-        <span>+49-155-10942932</span>
+        <span>+49-15510942932</span>
       </div>
 
       <div className="flex flex-wrap justify-center items-center text-xs text-slate-600 font-mono">
@@ -450,13 +515,16 @@ const Header = ({ lang, setLang, sendGaEvent }) => (
         </div>
       </div>
     </div>
+    </div>
+
   </header>
-)
+  );
+}
 
 const TechnicalStack = ({ lang }) => {
   const t = translations[lang];
   return (
-    <section className="mb-4 grid md:grid-cols-3 gap-7 py-7">
+    <section className="mb-4 grid md:grid-cols-3 gap-7">
       <div className="text-center border border-slate-300 dark:border-slate-700 rounded-lg p-6 bg-white dark:bg-slate-800 hover:shadow-md transition-shadow">
         <h3 className="text-xs uppercase tracking-widest text-blue-600 dark:text-blue-400 font-bold mb-3">{t.coreFrameworks}</h3>
         <div className="flex flex-wrap gap-2 justify-center">
@@ -499,6 +567,7 @@ const ProfileSection = ({ lang }) => {
 
 export default function Portfolio() {
   const [lang, setLang] = useState("DE");
+  const [activeTab, setActiveTab] = useState("skills");
   const t = translations[lang];
 
   useEffect(() => {
@@ -512,25 +581,34 @@ export default function Portfolio() {
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-sans selection:bg-blue-500/30">
       <div className="max-w-4xl mx-auto px-6 py-8 relative">
-        {/* Language Switcher removed (now in header) */}
-
+        
         {/* Header - With Profile Picture */}
-        <Header lang={lang} setLang={setLang} sendGaEvent={sendGaEvent} />
+        <Header
+          lang={lang}
+          setLang={setLang}
+          sendGaEvent={sendGaEvent}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+        />
 
-        {/* Technical Stack - Grouped by Architecture */}
-        <TechnicalStack lang={lang} />
+        {activeTab === "skills" && (
+          <div id="skills-panel" role="tabpanel">
+            {/* Technical Stack - Grouped by Architecture */}
+            <TechnicalStack lang={lang} />
+            <BackendContext lang={lang} />
+            <LanguageStatus lang={lang} />
+          </div>
+        )}
 
-        <BackendContext lang={lang} />
+        {activeTab === "roles" && (
+          <div id="roles-panel" role="tabpanel">
+            <LeadershipProcess lang={lang} />
+            <ProfileSection lang={lang} />
+          </div>
+        )}
 
-        <LanguageStatus lang={lang} />
-
-        <LeadershipProcess lang={lang} />   
-
-        {/* Profile Section */}
-        <ProfileSection lang={lang} />
-
-        {/* Project Ledger */}
-        <section className="mb-4">
+        {activeTab === "projects" && (
+          <section id="projects-panel" role="tabpanel" className="mb-4">
           <div className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
           {t.projectsTitle}
@@ -576,7 +654,8 @@ export default function Portfolio() {
               </div>
             ))}
           </div>
-        </section>
+          </section>
+        )}
 
         {/* Footer / Education */}
         <footer className="text-slate-600 text-xs text-center">
