@@ -1,0 +1,51 @@
+@import 'vuetify/lib/components/VApp/VApp.css';
+@import 'vuetify/lib/components/VAvatar/VAvatar.css';
+@import 'vuetify/lib/components/VBtn/VBtn.css';
+@import 'vuetify/lib/components/VCard/VCard.css';
+@import 'vuetify/lib/components/VChip/VChip.css';
+@import 'vuetify/lib/components/VGrid/VGrid.css';
+@import 'vuetify/lib/components/VIcon/VIcon.css';
+@import 'vuetify/lib/components/VMain/VMain.css';
+
+.role-card {
+  border-color: #cbd5e1;
+  box-shadow: none;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.role-card:hover {
+  border-color: #60a5fa;
+  box-shadow:
+    0 4px 6px -1px rgb(0 0 0 / 10%),
+    0 2px 4px -2px rgb(0 0 0 / 10%);
+}
+
+.roles-section {
+  padding: 8px 0;
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.profile-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  line-height: 1.7;
+  font-size: 0.875rem;
+}
+
+.profile-list li {
+  display: flex;
+  align-items: flex-start;
+}
+
+.profile-bullet {
+  color: rgb(37, 99, 235);
+  margin-right: 12px;
+  margin-top: 2px;
+}

@@ -4,21 +4,45 @@ This is a portfolio project built with React and Vite. It showcases personal wor
 
 ## How to run locally
 
-1. Install dependencies:
+The Vue remote must run alongside the React host because Module Federation
+loads it from `http://localhost:5174/remoteEntry.js`.
+
+1. Install dependencies for the host:
 
    ```bash
    npm install
    ```
 
-2. Start dev server:
+2. Install dependencies for the Vue remote:
+
+   ```bash
+   cd vue-remote
+   npm install
+   ```
+
+3. Start both servers from the repository root, each in its own terminal.
+   In the first terminal, start the Vue remote:
+
+   ```bash
+   cd vue-remote
+   npm run dev
+   ```
+
+4. Start the React host in another terminal:
 
    ```bash
    npm run dev
    ```
 
-3. Open in browser:
+5. Open `http://localhost:5173`.
 
-   - usually `http://localhost:5173`
+The remote uses the same port for preview builds:
+
+```bash
+cd vue-remote
+npm run build
+npm run preview
+```
 
 ## Build
 

@@ -21,12 +21,13 @@ import {
   Menu,
   X
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import ReactGA from 'react-ga4'
 import myCV from './assets/Ajin_Gopi_CV_ATS.pdf'
 import myCV_DE from './assets/Ajin_Gopi_CV_ATS_DE.pdf'
+import VueRolesPanel from './components/VueRolesPanel'
 
-const GA = ReactGA?.default || ReactGA
+const GA = ReactGA
 
 const translations = {
   EN: {
@@ -192,7 +193,7 @@ const translations = {
         company: "IQness Technologies",
         role: "Frontend-Architekt",
         desc: "Plattformen für das Workplace-Management mit einheitlichen Dashboards und Besucherverfolgung. Als verantwortlicher Frontend-Architekt für eine datenintensive Webanwendung auf Basis von React und Next.js entwickelte ich wiederverwendbare Starter-Grundlagen sowie skalierbare Komponentenbibliotheken mit TypeScript, Redux Toolkit, Tailwind CSS, Material UI und SCSS. Gleichzeitig sicherte ich die langfristige Codequalität durch strukturierte Code-Reviews, automatisierte ESLint- und Pre-Commit-Prüfungen, Unit-Tests sowie das Mentoring von Entwicklern.",
-        stack: ["Next.js", "Vite", "React", "MUI", "Radix UI"]
+        stack: ["Next.js", "Vite", "React", "MUI", "Radix UI", "Jest"]
       },
       {
         title: "Sessionly",
@@ -211,33 +212,12 @@ const translations = {
     ],
     footer: "B.Tech • Informatik & Ingenieurwesen • 2010 • MG Universität"
   }
-};
+} as const;
 
-const ProcessCard = ({ icon, title, description, tools }) => {
-  const Icon = icon;
-  return (
-    <div className="p-6 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-md transition-shadow">
-      <div className="flex items-center mb-4">
-        <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg mr-3">
-          <Icon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-      </div>
-      <h4 className="text-md font-bold text-slate-800 dark:text-white text-left">{title}</h4>
-    </div>
-    <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed pb-4 text-left">
-      {description}
-    </p>
-    <div className="flex flex-wrap gap-2">
-      {tools.map((tool) => (
-        <span key={tool} className="px-2 py-1 text-xs font-medium bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400 rounded">
-          {tool}
-        </span>
-      ))}
-    </div>
-  </div>
-  );
-};
+type Language = keyof typeof translations;
+type Tab = 'skills' | 'roles' | 'projects';
 
-const LanguageStatus = ({ lang }) => {
+const LanguageStatus = ({ lang }: { lang: Language }) => {
   const t = translations[lang];
   return (
     <section className="mt-4 mb-12">
@@ -298,7 +278,7 @@ const LanguageStatus = ({ lang }) => {
   );
 }
 
-const BackendContext = ({ lang }) => {
+const BackendContext = ({ lang }: { lang: Language }) => {
   const t = translations[lang];
   return (
     <section className="mt-4 mb-12">
@@ -352,38 +332,27 @@ const BackendContext = ({ lang }) => {
   );
 }
 
-const LeadershipProcess = ({ lang }) => {
-  const t = translations[lang];
-  const pillars = t.pillars;
-
-  return (
-    <section className="py-2 px-0 max-w-6xl mx-auto">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
-          {t.leadershipTitle}
-        </h2>
-        <p className="text-slate-600 dark:text-slate-400 mx-auto px-8">
-          {t.leadershipDesc}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {pillars.map((pillar, index) => (
-          <ProcessCard key={index} {...pillar} />
-        ))}
-      </div>
-    </section>
-  );
-};
-
-const SkillBadge = ({ text }) => (
+const SkillBadge = ({ text }: { text: string }) => (
   <span className="px-2 py-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded text-xs font-mono border border-slate-300 dark:border-slate-600">
     {text}
   </span>
 );
 
-const Header = ({ lang, setLang, sendGaEvent, activeTab, setActiveTab }) => {
+type HeaderProps = {
+  lang: Language;
+  setLang: Dispatch<SetStateAction<Language>>;
+  sendGaEvent: (category: string, action: string, label: string) => void;
+  activeTab: Tab;
+  setActiveTab: Dispatch<SetStateAction<Tab>>;
+};
+
+const Header = ({ lang, setLang, sendGaEvent, activeTab, setActiveTab }: HeaderProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const tabs = [
+    { id: 'skills', label: lang === 'DE' ? 'Fähigkeiten' : 'Skills', icon: Code2 },
+    { id: 'roles', label: lang === 'DE' ? 'Rollen & Verantwortung' : 'Roles and Responsibilities', icon: Users },
+    { id: 'projects', label: lang === 'DE' ? 'Projekte' : 'Projects', icon: FolderKanban }
+  ] as const;
 
   return (
   <header className="relative mb-4 flex flex-col rounded-lg bg-white px-4 py-3 shadow-sm shadow-slate-300/60 dark:bg-slate-900 dark:shadow-slate-700/60 sm:sticky sm:top-0 sm:z-50 md:px-6 md:py-4">
@@ -410,11 +379,7 @@ const Header = ({ lang, setLang, sendGaEvent, activeTab, setActiveTab }) => {
         aria-label="Portfolio sections"
         role="tablist"
       >
-        {[
-          { id: "skills", label: lang === "DE" ? "Fähigkeiten" : "Skills", icon: Code2 },
-          { id: "roles", label: lang === "DE" ? "Rollen & Verantwortung" : "Roles and Responsibilities", icon: Users },
-          { id: "projects", label: lang === "DE" ? "Projekte" : "Projects", icon: FolderKanban }
-        ].map((tab) => (
+        {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
@@ -521,7 +486,7 @@ const Header = ({ lang, setLang, sendGaEvent, activeTab, setActiveTab }) => {
   );
 }
 
-const TechnicalStack = ({ lang }) => {
+const TechnicalStack = ({ lang }: { lang: Language }) => {
   const t = translations[lang];
   return (
     <section className="mb-4 grid md:grid-cols-3 gap-7">
@@ -547,34 +512,16 @@ const TechnicalStack = ({ lang }) => {
   );
 }
 
-const ProfileSection = ({ lang }) => {
-  const t = translations[lang];
-  return (
-    <section className="mt-4 mb-12">
-      <div className="mx-auto text-left border border-slate-300 dark:border-slate-700 rounded-lg p-6 bg-white dark:bg-slate-800 hover:shadow-md transition-shadow">
-        <ul className="space-y-4 text-base leading-relaxed text-slate-700 dark:text-slate-300">
-          {t.profile.map((item, index) => (
-            <li key={index} className="flex items-start">
-              <span className="text-blue-600 mr-3 mt-1">•</span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>   
-  );
-}
-
 export default function Portfolio() {
-  const [lang, setLang] = useState("DE");
-  const [activeTab, setActiveTab] = useState("skills");
+  const [lang, setLang] = useState<Language>('DE');
+  const [activeTab, setActiveTab] = useState<Tab>('skills');
   const t = translations[lang];
 
   useEffect(() => {
-    GA.send({ hitType: 'pageview', page: location.pathname + location.search })
+    GA.send({ hitType: 'pageview', page: window.location.pathname + window.location.search })
   }, [])
 
-  const sendGaEvent = (category, action, label) => {
+  const sendGaEvent = (category: string, action: string, label: string) => {
     GA.event({ category, action, label })
   }
 
@@ -600,12 +547,12 @@ export default function Portfolio() {
           </div>
         )}
 
-        {activeTab === "roles" && (
-          <div id="roles-panel" role="tabpanel">
-            <LeadershipProcess lang={lang} />
-            <ProfileSection lang={lang} />
-          </div>
-        )}
+        <div id="roles-panel" role="tabpanel" hidden={activeTab !== 'roles'}>
+          <VueRolesPanel
+            lang={lang}
+            active={activeTab === 'roles'}
+          />
+        </div>
 
         {activeTab === "projects" && (
           <section id="projects-panel" role="tabpanel" className="mb-4">
