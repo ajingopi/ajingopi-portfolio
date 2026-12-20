@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from 'react'
 
 type Language = 'EN' | 'DE'
@@ -32,11 +31,11 @@ export default function VueRolesPanel({ lang, active }: Props) {
   const vueAppRef = useRef<VueAppInstance | null>(null)
   const langRef = useRef(lang)
 
-  const [status, setStatus] = useState<
-    'idle' | 'loading' | 'loaded' | 'error'
-  >('idle')
+  const [status, setStatus] = useState<'idle' | 'loading' | 'loaded' | 'error'>('idle')
 
-  langRef.current = lang
+  useEffect(() => {
+    langRef.current = lang
+  }, [lang])
 
   useEffect(() => {
     if (!active || vueAppRef.current) return
@@ -49,10 +48,7 @@ export default function VueRolesPanel({ lang, active }: Props) {
       .then(({ mount }) => {
         if (cancelled || !containerRef.current) return
 
-        vueAppRef.current = mount(
-          containerRef.current,
-          langRef.current,
-        )
+        vueAppRef.current = mount(containerRef.current, langRef.current)
 
         setStatus('loaded')
       })
@@ -85,25 +81,18 @@ export default function VueRolesPanel({ lang, active }: Props) {
       {status === 'loading' && (
         <div className="flex flex-col items-center justify-center py-16">
           <div className="animate-spin rounded-full h-10 w-10 border-4 border-blue-500 border-t-transparent" />
-          <p className="mt-4 text-sm">
-            Your content is being loaded...
-          </p>
+          <p className="mt-4 text-sm">Your content is being loaded...</p>
         </div>
       )}
 
       {status === 'error' && (
         <div className="py-8 text-center">
           <p>Unable to load content.</p>
-          <button onClick={() => setStatus('idle')}>
-            Retry
-          </button>
+          <button onClick={() => setStatus('idle')}>Retry</button>
         </div>
       )}
 
-      <div
-        ref={containerRef}
-        style={{ display: status === 'loaded' ? 'block' : 'none' }}
-      />
+      <div ref={containerRef} style={{ display: status === 'loaded' ? 'block' : 'none' }} />
     </div>
   )
 }

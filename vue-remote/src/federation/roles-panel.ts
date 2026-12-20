@@ -31,14 +31,9 @@ const vuetify = createVuetify({
   },
 })
 
-export function mount(
-  element: HTMLElement,
-  initialLang: Language,
-) {
+export function mount(element: HTMLElement, initialLang: Language) {
   // 1. Create Shadow DOM
-  const shadowRoot =
-    element.shadowRoot ??
-    element.attachShadow({ mode: 'open' })
+  const shadowRoot = element.shadowRoot ?? element.attachShadow({ mode: 'open' })
 
   // 2. Reset inherited host styles
   const isolationStyle = document.createElement('style')
@@ -70,10 +65,7 @@ export function mount(
   const mdiStyle = document.createElement('style')
   const mdiFontStyle = document.createElement('style')
 
-  mdiStyle.textContent = mdiStyles.replace(
-    /@font-face\s*\{[^}]*\}/,
-    '',
-  )
+  mdiStyle.textContent = mdiStyles.replace(/@font-face\s*\{[^}]*\}/, '')
 
   mdiFontStyle.textContent = `
     @font-face {
@@ -116,9 +108,7 @@ export function mount(
 
   // 6. Move Vuetify's runtime theme stylesheet
   // from document.head into this Shadow DOM.
-  const themeStyle = document.getElementById(
-    'vue-remote-theme',
-  )
+  const themeStyle = document.getElementById('vue-remote-theme')
 
   if (themeStyle) {
     shadowRoot.appendChild(themeStyle)

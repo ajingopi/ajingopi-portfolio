@@ -1,18 +1,23 @@
 {
   "name": "ajingopi-portfolio",
-  "private": true,
   "version": "0.0.0",
-  "type": "module",
+  "private": true,
   "homepage": "https://ajingopi.github.io/ajingopi-portfolio",
+  "type": "module",
   "scripts": {
+    "prepare": "husky",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "lint": "oxlint src vite.config.ts tailwind.config.ts eslint.config.ts scripts && eslint . && npm run lint --prefix vue-remote",
+    "typecheck": "tsc --noEmit && npm run type-check --prefix vue-remote",
+    "validate": "npm run format:check && npm run lint && npm run typecheck",
+    "prebuild": "npm run validate",
+    "build": "vite build",
     "preview": "vite preview",
-    "predeploy": "npm run build",
     "build:vue": "npm run build --prefix vue-remote",
-    "deploy": "npm run build && npm run build:vue && node scripts/copy-remote.mjs && gh-pages -d dist"
+    "build:all": "npm run build && npm run build:vue && node scripts/copy-remote.mjs",
+    "deploy": "npm run build:all && gh-pages -d dist --dotfiles"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",
@@ -34,7 +39,10 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "gh-pages": "^6.3.0",
     "globals": "^17.4.0",
+    "husky": "^9.1.7",
     "jiti": "^2.7.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "~1.97.0",
     "tailwindcss": "^4.2.1",
     "typescript": "^7.1.2",
     "vite": "^8.0.0"

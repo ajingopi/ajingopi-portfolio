@@ -6,7 +6,7 @@ import ReactGA from 'react-ga4'
 
 if (typeof window !== 'undefined') {
   ReactGA.initialize('G-5PZDJ16PYV')
-  ReactGA.send({ hitType: "pageview", page: window.location.pathname });
+  ReactGA.send({ hitType: 'pageview', page: window.location.pathname })
 }
 
 const rootElement = document.getElementById('root')
@@ -18,5 +18,5 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 )

@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { computed } from 'vue'
 
@@ -142,31 +141,11 @@ const content = computed(() => translations[props.lang])
       </div>
 
       <v-row>
-        <v-col
-          v-for="pillar in content.pillars"
-          :key="pillar.title"
-          cols="12"
-          md="6"
-          lg="4"
-        >
-          <v-card
-            class="role-card h-100 pa-6"
-            rounded="xl"
-            variant="outlined"
-            elevation="0"
-          >
+        <v-col v-for="pillar in content.pillars" :key="pillar.title" cols="12" md="6" lg="4">
+          <v-card class="role-card h-100 pa-6" rounded="xl" variant="outlined" elevation="0">
             <div class="d-flex align-center mb-4">
-              <v-avatar
-                color="blue-lighten-5"
-                rounded="lg"
-                size="44"
-                class="mr-3"
-              >
-                <v-icon
-                  :icon="pillar.icon"
-                  color="blue-darken-2"
-                  size="24"
-                />
+              <v-avatar color="blue-lighten-5" rounded="lg" size="44" class="mr-3">
+                <v-icon :icon="pillar.icon" color="blue-darken-2" size="24" />
               </v-avatar>
 
               <h3 class="text-subtitle-1 font-weight-bold">
@@ -196,17 +175,9 @@ const content = computed(() => translations[props.lang])
 
     <!-- Profile Section -->
     <section class="mt-4 mb-12">
-      <v-card
-        class="role-card pa-6"
-        rounded="lg"
-        variant="outlined"
-        elevation="0"
-      >
+      <v-card class="role-card pa-6" rounded="lg" variant="outlined" elevation="0">
         <ul class="profile-list">
-          <li
-            v-for="(item, index) in content.profile"
-            :key="index"
-          >
+          <li v-for="(item, index) in content.profile" :key="index">
             <span class="profile-bullet">•</span>
             <span>{{ item }}</span>
           </li>
@@ -215,4 +186,3 @@ const content = computed(() => translations[props.lang])
     </section>
   </div>
 </template>
-
