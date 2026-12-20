@@ -109,6 +109,21 @@ const translations = {
       "These projects highlight my journey through leading teams at Bridge Global and IQness, focusing on scalable React architectures, mentored development workflows, and a 'test-first' methodology to ensure enterprise-grade reliability.",
     projects: [
       {
+        title: 'Ajin Gopi Portfolio Site',
+        company: 'Personal Project',
+        role: 'Architect & Developer',
+        desc: 'Architected this portfolio as a React host with a Vue 3 remote using Module Federation. Both applications live in one repository and are built for separate GitHub Pages paths. Configured Vite base paths and remote entry URLs through environment variables, with Oxfmt, Oxlint, ESLint, TypeScript, Husky hooks, and GitHub Actions automating code quality checks.',
+        stack: [
+          'React',
+          'Vue 3',
+          'Module Federation',
+          'Vite',
+          'GitHub Pages',
+          'TypeScript',
+          'Husky',
+        ],
+      },
+      {
         title: 'Vamana & Workwell Dashboards',
         company: 'IQness Technologies',
         role: 'Frontend Architect',
@@ -209,6 +224,21 @@ const translations = {
     projectsDesc:
       "Diese Projekte heben meine Reise durch die Führung von Teams bei Bridge Global und IQness hervor, mit Fokus auf skalierbare React-Architekturen, betreute Entwicklungsworkflows und einer 'test-first'-Methodologie zur Sicherstellung von Enterprise-Grade-Reliabilität.",
     projects: [
+      {
+        title: 'Ajin Gopi Portfolio-Site',
+        company: 'Persönliches Projekt',
+        role: 'Architekt & Entwickler',
+        desc: 'Konzipierte diese Portfolio-Site als React-Host mit einer Vue-3-Remote auf Basis von Module Federation. Beide Anwendungen liegen in einem Repository und werden über separate Pfade gemeinsam auf GitHub Pages bereitgestellt. Vite-Basispfade und Remote-Entry-URLs werden über Umgebungsvariablen konfiguriert. Oxfmt, Oxlint, ESLint, TypeScript, Husky-Hooks und GitHub Actions automatisieren die Qualitätsprüfungen.',
+        stack: [
+          'React',
+          'Vue 3',
+          'Module Federation',
+          'Vite',
+          'GitHub Pages',
+          'TypeScript',
+          'Husky',
+        ],
+      },
       {
         title: 'Vamana & Workwell Dashboards',
         company: 'IQness Technologies',
