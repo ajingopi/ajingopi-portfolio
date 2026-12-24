@@ -34,19 +34,15 @@ const __mfImport = (src) =>
     : import(src);
 
 
-const __mfRemoteEntryPrefetchUrls = ["https://ajingopi.github.io/ajingopi-portfolio/vue-remote/remoteEntry.js"];
-for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
-  import(/* @vite-ignore */ __mfRemoteEntryPrefetchUrl).catch(() => {});
-}
 
 
 (async () => {
-  const __mfHostInit = await __mfImport("./hostInit-hV19JYi6.js");
+  const __mfHostInit = await __mfImport("./hostInit-hErMPJjy.js");
   await __mfHostInit.__tla;
   const { initHost } = __mfHostInit;
   await initHost();
 
-  const __mfPendingShares = await __mfImport("./pendingShares-Da7Qx04T.js").catch(() => undefined);
+  const __mfPendingShares = await __mfImport("./pendingShares-CgKH9zLT.js").catch(() => undefined);
   if (__mfPendingShares && typeof __mfPendingShares.preloadPendingShares === "function") await __mfPendingShares.preloadPendingShares();
   if (__mfModuleCache.pendingShareLoads) {
     await Promise.all(__mfModuleCache.pendingShareLoads);
@@ -55,4 +51,4 @@ for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
   if (__mfReactServerModuleCache?.pendingShareLoads) {
     await Promise.all(__mfReactServerModuleCache.pendingShareLoads);
   }
-})().then(() => __mfImport("./index-CkX5zT_1.js"));
+})().then(() => __mfImport("./index-BzyPjlYU.js"));

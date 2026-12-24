@@ -34,15 +34,40 @@ const __mfImport = (src) =>
     : import(src);
 
 
+const __mfRemoteEntryPrefetchUrls = ["https://ajingopi.github.io/ajingopi-portfolio/vue-remote/remoteEntry.js","https://angular-remote-alpha.vercel.app/remoteEntry.js"];
+for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
+  import(/* @vite-ignore */ __mfRemoteEntryPrefetchUrl).catch(() => {});
+}
 
 
 (async () => {
-  const __mfHostInit = await __mfImport("./hostInit-hErMPJjy.js");
+  const __mfHostInit = await __mfImport("./hostInit-BcBAkqfB.js");
   await __mfHostInit.__tla;
   const { initHost } = __mfHostInit;
-  await initHost();
-
-  const __mfPendingShares = await __mfImport("./pendingShares-CgKH9zLT.js").catch(() => undefined);
+  
+  const runtime = await initHost();
+  
+  const __mfPreloadRemote = (runtimeRemote, remote) => {
+    
+    const remoteCacheKey = "virtual:mf:__mfe_internal__portfolio_host__mf_owner__56141001808924__mf_v__runtimeInit__mf_v__.js::" + remote;
+    const pendingKey = "__mf_pending__" + remoteCacheKey;
+    if (!__mfModuleCache.remote[pendingKey]) {
+      __mfModuleCache.remote[pendingKey] = runtime.loadRemote(runtimeRemote)
+        .then((mod) => {
+          __mfModuleCache.remote[remoteCacheKey] = mod;
+          delete __mfModuleCache.remote[pendingKey];
+          return mod;
+        })
+        .catch((error) => {
+          delete __mfModuleCache.remote[pendingKey];
+          throw error;
+        });
+    }
+    return __mfModuleCache.remote[pendingKey];
+  };
+  const __mfRemotePreloads = [__mfPreloadRemote("__mfe_internal__portfolio_host__mf_owner__56141001808924__angular_remote/projectsMount", "angular_remote/projectsMount")];
+  await Promise.allSettled(__mfRemotePreloads);
+  const __mfPendingShares = await __mfImport("./pendingShares-BZM7R0B_.js").catch(() => undefined);
   if (__mfPendingShares && typeof __mfPendingShares.preloadPendingShares === "function") await __mfPendingShares.preloadPendingShares();
   if (__mfModuleCache.pendingShareLoads) {
     await Promise.all(__mfModuleCache.pendingShareLoads);
@@ -51,4 +76,4 @@ const __mfImport = (src) =>
   if (__mfReactServerModuleCache?.pendingShareLoads) {
     await Promise.all(__mfReactServerModuleCache.pendingShareLoads);
   }
-})().then(() => __mfImport("./index-D4O7sqz1.js"));
+})().then(() => __mfImport("./index-Coya_5cQ.js"));
