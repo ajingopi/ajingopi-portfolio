@@ -2,7 +2,6 @@ import profilePic from './assets/profile.png'
 import { SiAngular, SiReact } from 'react-icons/si'
 import { SlGlobe } from 'react-icons/sl'
 import { BiLogoVuejs } from 'react-icons/bi'
-import { IoMdArrowDropright } from 'react-icons/io'
 
 import {
   Users,
@@ -26,6 +25,7 @@ import ReactGA from 'react-ga4'
 import myCV from './assets/Ajin_Gopi_CV_ATS.pdf'
 import myCV_DE from './assets/Ajin_Gopi_CV_ATS_DE.pdf'
 import VueRolesPanel from './components/VueRolesPanel'
+import AngularProjectsPanel from './components/AngularProjectsPanel'
 
 const GA = ReactGA
 const copyrightYear = new Date().getFullYear()
@@ -631,7 +631,6 @@ const TechnicalStack = ({ lang }: { lang: Language }) => {
 export default function Portfolio() {
   const [lang, setLang] = useState<Language>('DE')
   const [activeTab, setActiveTab] = useState<Tab>('skills')
-  const t = translations[lang]
 
   useEffect(() => {
     GA.send({ hitType: 'pageview', page: window.location.pathname + window.location.search })
@@ -666,56 +665,9 @@ export default function Portfolio() {
           <VueRolesPanel lang={lang} active={activeTab === 'roles'} />
         </div>
 
-        {activeTab === 'projects' && (
-          <section id="projects-panel" role="tabpanel" className="mb-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
-                {t.projectsTitle}
-              </h2>
-              <p className="text-slate-600 dark:text-slate-400 mx-auto px-8">{t.projectsDesc}</p>
-            </div>
-            <div className="space-y-6">
-              {t.projects.map((p) => (
-                <article
-                  key={p.title}
-                  className="border border-slate-300 dark:border-slate-700 rounded-lg p-5 transition-all dark:bg-slate-800"
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div className="md:col-span-2">
-                      <div className="mb-3">
-                        <h3 className="text-lg font-semibold text-slate-900 dark:text-white mb-1 text-left">
-                          {p.title}
-                        </h3>
-                        <div className="flex flex-wrap items-center gap-2 text-xs">
-                          <span className="font-semibold text-slate-700 dark:text-slate-300">
-                            {p.company}
-                          </span>
-                          <span className="text-slate-400 dark:text-slate-500">•</span>
-                          <span className="text-slate-600 dark:text-slate-400">{p.role}</span>
-                        </div>
-                      </div>
-                      <p className="text-sm text-left text-slate-700 dark:text-slate-300 leading-relaxed">
-                        {p.desc}
-                      </p>
-                    </div>
-                    <div>
-                      <div className="space-y-2">
-                        {p.stack.map((s) => (
-                          <div key={s} className="flex items-center gap-2">
-                            <IoMdArrowDropright className="w-4 h-4 text-blue-600" />
-                            <span className="font-bold text-sm text-slate-700 dark:text-slate-300">
-                              {s}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
+        <div id="projects-panel" role="tabpanel" hidden={activeTab !== 'projects'}>
+          <AngularProjectsPanel lang={lang} active={activeTab === 'projects'} />
+        </div>
 
         {/* Footer / Education */}
         <footer className="text-slate-600 text-xs text-center">

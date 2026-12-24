@@ -24,6 +24,17 @@ export default defineConfig(({ mode }) => {
             entryGlobalName: 'vue_remote',
             shareScope: 'default',
           },
+          angular_remote: {
+            type: 'module',
+            name: 'angular_remote',
+            entry:
+              env.VITE_ANGULAR_REMOTE_ENTRY ||
+              (isDevelopment
+                ? 'http://localhost:4201/remoteEntry.js'
+                : 'https://angular-remote-alpha.vercel.app/remoteEntry.js'),
+            entryGlobalName: 'angular_remote',
+            shareScope: 'default',
+          },
         },
         shared: {
           react: {

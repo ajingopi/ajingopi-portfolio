@@ -6,9 +6,11 @@ import * as directives from 'vuetify/directives'
 import { VApp, VMain } from 'vuetify/components'
 
 import vuetifyStyles from 'vuetify/styles?inline'
+import designTokens from '../../../src/styles/design-tokens.css?inline'
 import remoteStyles from '../styles/remote.css?inline'
 import mdiStyles from '@mdi/font/css/materialdesignicons.css?inline'
 import mdiFontUrl from '@mdi/font/fonts/materialdesignicons-webfont.woff2?url'
+import { portfolioThemes } from '../styles/vuetify-theme'
 
 import RolesPanel from '../components/RolesPanel.vue'
 
@@ -26,6 +28,7 @@ const vuetify = createVuetify({
 
   theme: {
     defaultTheme: 'light',
+    themes: portfolioThemes,
     stylesheetId: 'vue-remote-theme',
     scope: '.vue-remote-root',
   },
@@ -42,14 +45,15 @@ export function mount(element: HTMLElement, initialLang: Language) {
     :host {
       all: initial;
       display: block;
-      font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
-      color: #212121;
-      line-height: normal;
+      font-family: var(--ds-font-sans);
+      color: var(--ds-color-text);
+      line-height: var(--ds-line-height-body);
+      color-scheme: light dark;
     }
 
     .vue-remote-root {
       display: block;
-      font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--ds-font-sans);
     }
   `
 
@@ -57,7 +61,7 @@ export function mount(element: HTMLElement, initialLang: Language) {
 
   // 3. Inject Vuetify base and component styles
   const vuetifyStyle = document.createElement('style')
-  vuetifyStyle.textContent = `${vuetifyStyles}\n${remoteStyles}`
+  vuetifyStyle.textContent = `${designTokens}\n${vuetifyStyles}\n${remoteStyles}`
 
   shadowRoot.appendChild(vuetifyStyle)
 
@@ -104,6 +108,12 @@ export function mount(element: HTMLElement, initialLang: Language) {
   const app = createApp(Root)
 
   app.use(vuetify)
+  const colorScheme = window.matchMedia('(prefers-color-scheme: dark)')
+  vuetify.theme.global.name.value = colorScheme.matches ? 'dark' : 'light'
+  const updateColorScheme = (event: MediaQueryListEvent) => {
+    vuetify.theme.global.name.value = event.matches ? 'dark' : 'light'
+  }
+  colorScheme.addEventListener('change', updateColorScheme)
   app.mount(mountPoint)
 
   // 6. Move Vuetify's runtime theme stylesheet
@@ -123,6 +133,7 @@ export function mount(element: HTMLElement, initialLang: Language) {
 
     unmount() {
       app.unmount()
+      colorScheme.removeEventListener('change', updateColorScheme)
       mdiFontStyle.remove()
       shadowRoot.innerHTML = ''
     },

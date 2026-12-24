@@ -1,22 +1,33 @@
-# React Host + Vue Remote Portfolio
+# React Host + Vue and Angular Remotes
 
-This portfolio keeps a React host application and a Vue remote application in
-the same repository. The host loads the Vue remote through Module Federation,
-and both are built and deployed together to GitHub Pages. Husky pre-commit and
-pre-push hooks run formatting, lint, and type checks to help maintain code
-quality.
+This portfolio uses a React host with Vue and Angular remotes through Module
+Federation. The host and Vue remote are in this repository; the Angular remote
+is maintained separately in `https://github.com/ajingopi/angular-remote` and deployed separately.
+Husky hooks run formatting, lint, and type checks to help maintain code quality.
+
+## Shared design system
+
+`src/styles/design-tokens.css` is the canonical source for typography, colors,
+surfaces, borders, focus rings, card radii, shadows, and interaction timing.
+The host imports it from `src/index.css`; the Vue remote imports the same file
+into its federated Shadow DOM and its standalone app. Vuetify's theme palette
+is defined in `vue-remote/src/styles/vuetify-theme.ts` to match those tokens.
+
+New remotes should consume these `--ds-*` variables rather than introducing
+their own font, color, hover, or focus values.
 
 ## How to run locally
 
-The Vue remote must run alongside the React host because Module Federation
-loads it from `http://localhost:5174/remoteEntry.js`.
+All three apps must be available locally: the host on port 5173, Vue on 5174,
+and the Angular remote on 4201. The Angular app must be built and served as
+static files; `ng serve` does not generate its Module Federation entry.
 
 Vite only exposes variables prefixed with `VITE_`; these values are public and
 must not contain secrets. Copy the development examples to local env files:
 
-```powershell
-Copy-Item .env.development.example .env.development.local
-Copy-Item vue-remote\.env.development.example vue-remote\.env.development.local
+```
+Copy  .env.development.example to .env.development.local
+Copy vue-remote\.env.development.example to vue-remote\.env.development.local
 ```
 
 The host uses `VITE_VUE_REMOTE_ENTRY`; each app uses `VITE_BASE_PATH`.
@@ -26,42 +37,38 @@ those values into the corresponding `.env.production` files before building.
 The Vue remote's env file belongs in `vue-remote/` because it is a separate Vite
 project.
 
-1. Install dependencies for the host:
+Install dependencies once:
 
-   ```bash
-   npm install
-   ```
-
-2. Install dependencies for the Vue remote:
-
-   ```bash
-   cd vue-remote
-   npm install
-   ```
-
-3. Start the Vue remote in one terminal:
-
-   ```bash
-   cd vue-remote
-   npm run dev
-   ```
-
-4. Start the React host from the repository root in another terminal:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open `http://localhost:5173/`. Confirm the Vue remote server is available at
-   `http://localhost:5174/remoteEntry.js`.
-
-The remote uses the same port for preview builds:
-
-```bash
-cd vue-remote
-npm run build
-npm run preview
 ```
+npm install
+npm install --prefix vue-remote
+```
+
+In a terminal at `angular-remote`, build the remote and serve it with
+CORS enabled:
+
+```
+npm install
+npm run build
+npm run serve:remote
+```
+
+In a second terminal at `ajingopi-portfolio`, start Vue:
+
+```
+npm run dev --prefix vue-remote
+```
+
+In a third terminal at the host repository root, start React:
+
+```
+npm run dev
+```
+
+Open `http://localhost:5173/`, then select **Roles** or **Projects**. Confirm
+the Vue entry is reachable at `http://localhost:5174/remoteEntry.js` and the
+Angular entry at `http://localhost:4201/remoteEntry.js`. The Angular server
+command enables CORS for its federated JavaScript chunks.
 
 ## Build
 

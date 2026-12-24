@@ -8,24 +8,69 @@
 @import 'vuetify/lib/components/VMain/VMain.css';
 
 .role-card {
-  border-color: #cbd5e1;
+  background: var(--ds-color-surface-raised);
+  border-color: var(--ds-color-border);
+  border-radius: var(--ds-radius-card);
+  color: var(--ds-color-text);
   box-shadow: none;
   transition:
-    border-color 200ms ease,
-    box-shadow 200ms ease;
+    border-color var(--ds-transition-interactive),
+    box-shadow var(--ds-transition-interactive);
 }
 
 .role-card:hover {
-  border-color: #60a5fa;
-  box-shadow:
-    0 4px 6px -1px rgb(0 0 0 / 10%),
-    0 2px 4px -2px rgb(0 0 0 / 10%);
+  border-color: var(--ds-color-border);
+  box-shadow: var(--ds-shadow-hover);
 }
 
 .roles-section {
   padding: 8px 0;
-  max-width: 1152px;
+  max-width: 56rem;
   margin: 0 auto;
+}
+
+.roles-title {
+  font-size: 30px;
+  line-height: 36px;
+}
+
+.role-description {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+@media (min-width: 768px) {
+  .roles-title {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .role-description {
+    font-size: 18px;
+  }
+}
+
+.vue-remote-root .v-application {
+  min-height: auto;
+  background: var(--ds-color-surface);
+  color: var(--ds-color-text);
+  font-family: var(--ds-font-sans);
+}
+
+.role-avatar {
+  background: var(--ds-color-primary-subtle);
+  color: var(--ds-color-primary);
+}
+
+.role-icon {
+  color: inherit;
+}
+
+.role-chip {
+  background: var(--ds-color-chip-bg);
+  border: 1px solid var(--ds-color-chip-border);
+  border-radius: 0.25rem;
+  color: var(--ds-color-chip-text);
 }
 
 .profile-list {
@@ -35,8 +80,9 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  line-height: 1.7;
+  line-height: var(--ds-line-height-body);
   font-size: 0.875rem;
+  color: var(--ds-color-text-muted);
 }
 
 .profile-list li {
@@ -45,7 +91,12 @@
 }
 
 .profile-bullet {
-  color: rgb(37, 99, 235);
+  color: var(--ds-color-primary);
   margin-right: 12px;
   margin-top: 2px;
+}
+
+.role-card:focus-within {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 2px;
 }

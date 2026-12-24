@@ -1,0 +1,55 @@
+:root,
+:host {
+  color-scheme: light dark;
+
+  --ds-font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ds-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ds-font-size-body: 18px;
+  --ds-line-height-body: 1.45;
+
+  --ds-color-text: #0f172a;
+  --ds-color-text-muted: #475569;
+  --ds-color-text-subtle: #64748b;
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-raised: #ffffff;
+  --ds-color-surface-subtle: #f8fafc;
+  --ds-color-border: #cbd5e1;
+  --ds-color-border-subtle: #e2e8f0;
+  --ds-color-primary: #2563eb;
+  --ds-color-primary-hover: #1d4ed8;
+  --ds-color-primary-subtle: #eff6ff;
+  --ds-color-focus-ring: #3b82f6;
+  --ds-color-chip-bg: #e2e8f0;
+  --ds-color-chip-text: #334155;
+  --ds-color-chip-border: #cbd5e1;
+
+  --ds-shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --ds-shadow-hover: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ds-radius-card: 0.5rem;
+  --ds-transition-interactive: 200ms ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root,
+  :host {
+    --ds-color-text: #f8fafc;
+    --ds-color-text-muted: #cbd5e1;
+    --ds-color-text-subtle: #94a3b8;
+    --ds-color-surface: #0f172a;
+    --ds-color-surface-raised: #1e293b;
+    --ds-color-surface-subtle: #1e293b;
+    --ds-color-border: #334155;
+    --ds-color-border-subtle: #1e293b;
+    --ds-color-primary: #60a5fa;
+    --ds-color-primary-hover: #93c5fd;
+    --ds-color-primary-subtle: #172554;
+    --ds-color-focus-ring: #60a5fa;
+    --ds-color-chip-bg: #334155;
+    --ds-color-chip-text: #cbd5e1;
+    --ds-color-chip-border: #475569;
+
+    --ds-shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.25);
+    --ds-shadow-hover: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+  }
+}

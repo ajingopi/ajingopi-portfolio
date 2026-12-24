@@ -131,21 +131,21 @@ const content = computed(() => translations[props.lang])
     <!-- Leadership & Architectural Process -->
     <section class="roles-section">
       <div class="text-center mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">
+        <h2 class="roles-title font-weight-bold mb-4 mt-0">
           {{ content.leadershipTitle }}
         </h2>
 
-        <p class="text-medium-emphasis mx-auto px-8">
+        <p class="role-description text-medium-emphasis mx-auto px-8">
           {{ content.leadershipDesc }}
         </p>
       </div>
 
       <v-row>
         <v-col v-for="pillar in content.pillars" :key="pillar.title" cols="12" md="6" lg="4">
-          <v-card class="role-card h-100 pa-6" rounded="xl" variant="outlined" elevation="0">
+          <v-card class="role-card h-100 pa-6" rounded="lg" variant="outlined" elevation="0">
             <div class="d-flex align-center mb-4">
-              <v-avatar color="blue-lighten-5" rounded="lg" size="44" class="mr-3">
-                <v-icon :icon="pillar.icon" color="blue-darken-2" size="24" />
+              <v-avatar rounded="lg" size="44" class="role-avatar mr-3">
+                <v-icon :icon="pillar.icon" size="24" class="role-icon" />
               </v-avatar>
 
               <h3 class="text-subtitle-1 font-weight-bold">
@@ -163,7 +163,7 @@ const content = computed(() => translations[props.lang])
                 :key="tool"
                 size="small"
                 variant="tonal"
-                color="secondary"
+                class="role-chip"
               >
                 {{ tool }}
               </v-chip>
