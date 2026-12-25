@@ -76,4 +76,4 @@ for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
   if (__mfReactServerModuleCache?.pendingShareLoads) {
     await Promise.all(__mfReactServerModuleCache.pendingShareLoads);
   }
-})().then(() => __mfImport("./index-Coya_5cQ.js"));
+})().then(() => __mfImport("./index-BF_WYc_t.js"));
