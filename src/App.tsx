@@ -272,27 +272,27 @@ const LanguageStatus = ({ lang }: { lang: Language }) => {
   const t = translations[lang]
   return (
     <section className="mt-4 mb-12">
-      <div className="text-center mb-12">
+      <div className="text-center mb-8 md:mb-12">
         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 flex items-center justify-center gap-2">
           <Languages size={24} /> {t.communicationTitle}
         </h2>
         <p className="text-slate-600 dark:text-slate-400 mx-auto px-8">{t.communicationDesc}</p>
       </div>
-      <div className="border border-slate-300 dark:border-slate-700 rounded-lg p-6 bg-white dark:bg-slate-800 hover:shadow-md transition-shadow">
+      <div className="border border-slate-300 dark:border-slate-700 rounded-lg p-4 md:p-6 bg-white dark:bg-slate-800 hover:shadow-md transition-shadow">
         <div className="flex flex-wrap gap-4 w-full md:w-auto justify-center">
           {/* English - Professional */}
-          <div className="flex-1 min-w-[200px] p-5 bg-white dark:bg-slate-800 dark:border-slate-700 rounded-lg hover:shadow-md transition-shadow">
-            <div className="flex justify-between items-start mb-4">
+          <div className="flex-1 min-w-[200px] p-3 sm:p-5 bg-white dark:bg-slate-800 dark:border-slate-700 rounded-lg hover:shadow-md transition-shadow">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-4">
               <span className="text-2xl font-light text-slate-900 dark:text-white">
                 {t.englishTitle}
               </span>
-              <span className="text-[10px] font-mono text-blue-400 bg-blue-400/10 px-2 py-0.5 rounded">
+              <span className="max-w-full whitespace-normal text-right text-[10px] leading-tight font-mono text-blue-400 bg-blue-400/10 px-2 py-0.5 rounded">
                 {t.englishTag}
               </span>
             </div>
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
-                <div className="text-slate-500 group-hover:text-blue-400 transition-colors">
+              <div className="flex items-start gap-2 text-left text-xs text-slate-600 dark:text-slate-300">
+                <div className="shrink-0 pt-0.5 text-slate-500 group-hover:text-blue-400 transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="12"
@@ -310,8 +310,8 @@ const LanguageStatus = ({ lang }: { lang: Language }) => {
                 </div>
                 <span>{t.englishSkill1}</span>
               </div>
-              <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
-                <div className="text-slate-500 group-hover:text-blue-400 transition-colors">
+              <div className="flex items-start gap-2 text-left text-xs text-slate-600 dark:text-slate-300">
+                <div className="shrink-0 pt-0.5 text-slate-500 group-hover:text-blue-400 transition-colors">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="12"
@@ -335,22 +335,22 @@ const LanguageStatus = ({ lang }: { lang: Language }) => {
           </div>
 
           {/* German - Strategic Learning */}
-          <div className="flex-1 min-w-[200px] p-5 bg-white dark:bg-slate-800 dark:border-slate-700 rounded-lg hover:shadow-md transition-shadow">
-            <div className="flex justify-between items-start mb-4">
+          <div className="flex-1 min-w-[200px] p-3 sm:p-5 bg-white dark:bg-slate-800 dark:border-slate-700 rounded-lg hover:shadow-md transition-shadow">
+            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 mb-4">
               <span className="text-2xl font-light text-slate-900 dark:text-white">
                 {t.deutschTitle}
               </span>
-              <span className="text-[10px] font-mono text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded">
+              <span className="max-w-full whitespace-normal text-right text-[10px] leading-tight font-mono text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded">
                 {t.deutschTag}
               </span>
             </div>
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
-                <GraduationCap size={12} className="text-slate-500" />
+              <div className="flex items-start gap-2 text-left text-xs text-slate-600 dark:text-slate-300">
+                <GraduationCap size={12} className="mt-0.5 shrink-0 text-slate-500" />
                 <span>{t.deutschCert}</span>
               </div>
-              <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
-                <Globe2 size={12} className="text-slate-500" />
+              <div className="flex items-start gap-2 text-left text-xs text-slate-600 dark:text-slate-300">
+                <Globe2 size={12} className="mt-0.5 shrink-0 text-slate-500" />
                 <span>{t.deutschCourse}</span>
               </div>
             </div>
