@@ -37,9 +37,20 @@ describe('RolesPanel', () => {
       'QA-Centric Development',
       'Strategic Delivery',
       'Stakeholder Synergy',
+      'Leadership Profile',
+    ])
+    expect(wrapper.findAll('.role-card-index').map((el) => el.text())).toEqual([
+      '01',
+      '02',
+      '03',
+      '04',
+      '05',
+      '06',
     ])
     expect(wrapper.findAll('.role-chip').length).toBeGreaterThanOrEqual(18)
     expect(wrapper.findAll('.profile-list li')).toHaveLength(5)
+    expect(wrapper.text()).toContain('Key Focus')
+    expect(wrapper.text()).toContain('10+ Years Experience')
     expect(wrapper.text()).toContain('Strategic Frontend Architect')
   })
 
@@ -54,8 +65,11 @@ describe('RolesPanel', () => {
       'QA-zentrierte Entwicklung',
       'Strategische Lieferung',
       'Stakeholder-Synergie',
+      'Führungsprofil',
     ])
     expect(wrapper.findAll('.profile-list li')).toHaveLength(5)
+    expect(wrapper.text()).toContain('Schwerpunkte')
+    expect(wrapper.text()).toContain('10+ Jahre Erfahrung')
     expect(wrapper.text()).toContain('Strategischer Frontend-Architekt')
   })
 

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { portfolioThemes } from '../styles/vuetify-theme'
 
 const designTokensPath = resolve(process.cwd(), '../src/styles/design-tokens.css')
+const remoteCssPath = resolve(process.cwd(), 'src/styles/remote.css')
 
 function parseTokenBlock(css: string) {
   const tokens: Record<string, string> = {}
@@ -42,5 +43,41 @@ describe('vuetify-theme alignment with shared design tokens', () => {
     expect(portfolioThemes.dark.colors.surface).toBe(darkTokens['--ds-color-surface-raised'])
     expect(portfolioThemes.dark.colors['on-background']).toBe(darkTokens['--ds-color-text'])
     expect(portfolioThemes.dark.colors['on-surface']).toBe(darkTokens['--ds-color-text'])
+  })
+
+  it('defines and consumes shared typography and spacing tokens across host and Vue remote', () => {
+    const requiredTokens = [
+      '--ds-text-brand',
+      '--ds-text-title',
+      '--ds-text-subtitle',
+      '--ds-text-card-title',
+      '--ds-text-body-sm',
+      '--ds-text-meta',
+      '--ds-text-overline',
+      '--ds-space-title-desc',
+      '--ds-space-header-body',
+      '--ds-space-section',
+      '--ds-space-card-gap',
+      '--ds-space-card-pad',
+      '--ds-space-card-content',
+      '--ds-radius-card',
+    ]
+
+    for (const token of requiredTokens) {
+      expect(lightTokens[token]).toBeTruthy()
+    }
+
+    const remoteCss = readFileSync(remoteCssPath, 'utf8')
+    expect(remoteCss).toContain('var(--ds-text-title)')
+    expect(remoteCss).toContain('var(--ds-text-subtitle)')
+    expect(remoteCss).toContain('var(--ds-text-card-title)')
+    expect(remoteCss).toContain('var(--ds-text-body-sm)')
+    expect(remoteCss).toContain('var(--ds-text-meta)')
+    expect(remoteCss).toContain('var(--ds-space-title-desc)')
+    expect(remoteCss).toContain('var(--ds-space-header-body)')
+    expect(remoteCss).toContain('var(--ds-space-section)')
+    expect(remoteCss).toContain('var(--ds-space-card-gap)')
+    expect(remoteCss).toContain('var(--ds-space-card-pad)')
+    expect(remoteCss).toContain('var(--ds-space-card-content)')
   })
 })

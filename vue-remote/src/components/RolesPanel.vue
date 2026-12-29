@@ -11,7 +11,9 @@ const translations = {
   EN: {
     leadershipTitle: 'Leadership & Architectural Process',
     leadershipDesc:
-      'From hands-on development to technical leadership—I focus on building robust engineering cultures and delivering high-quality web applications.',
+      'From hands-on development to technical leadership, I focus on building robust engineering cultures and delivering high-quality web applications.',
+    focusLabel: 'Key Focus',
+    profileBadge: '10+ Years Experience',
     pillars: [
       {
         icon: 'mdi-lightning-bolt',
@@ -56,11 +58,12 @@ const translations = {
         tools: ['Client Relations', 'Leadership', 'Technical Consulting'],
       },
     ],
+    profileTitle: 'Leadership Profile',
     profile: [
       'Strategic Frontend Architect with over a decade of experience bridging the gap between complex client requirements and high-performance technical execution.',
       'My approach goes beyond standard development; I specialize in establishing robust engineering cultures through automated standards (Husky, Linting), rigorous peer reviews, and a test-like-a-QA mindset that drastically reduces regression cycles.',
       'From my leadership origins at Bridge Global to my current architectural role at IQness, I have mastered the art of balancing hands-on development with technical mentorship.',
-      'I don’t just deliver features—I manage the entire delivery pipeline: from analyzing client requirements and providing precise estimations to guiding teams through the nuances of AI-assisted development.',
+      'I don’t just deliver features; I manage the entire delivery pipeline: from analyzing client requirements and providing precise estimations to guiding teams through the nuances of AI-assisted development.',
       'I ensure that while AI speeds up our velocity, my architectural oversight maintains the code integrity and best practices that prevent inexperience-driven bugs.',
     ],
   },
@@ -69,6 +72,8 @@ const translations = {
     leadershipTitle: 'Führung & Architekturprozess',
     leadershipDesc:
       'Von der praktischen Entwicklung zur technischen Führung – ich konzentriere mich auf den Aufbau robuster Engineering-Kulturen und die Bereitstellung hochwertiger Webanwendungen.',
+    focusLabel: 'Schwerpunkte',
+    profileBadge: '10+ Jahre Erfahrung',
     pillars: [
       {
         icon: 'mdi-lightning-bolt',
@@ -113,6 +118,7 @@ const translations = {
         tools: ['Kundenbeziehungen', 'Führung', 'Technische Beratung'],
       },
     ],
+    profileTitle: 'Führungsprofil',
     profile: [
       'Strategischer Frontend-Architekt mit über einem Jahrzehnt Erfahrung in der Überbrückung der Kluft zwischen komplexen Kundenanforderungen und leistungsstarker technischer Ausführung.',
       'Mein Ansatz geht über die Standardentwicklung hinaus; ich spezialisiere mich auf die Etablierung robuster Engineering-Kulturen durch automatisierte Standards (Husky, Linting), strenge Peer-Reviews und eine test-like-a-QA-Denkweise, die Regressionszyklen drastisch reduziert.',
@@ -124,61 +130,94 @@ const translations = {
 } as const
 
 const content = computed(() => translations[props.lang])
+
+function formatIndex(index: number): string {
+  const value = index + 1
+  return value < 10 ? `0${value}` : `${value}`
+}
+
+function formatCount(count: number): string {
+  return count < 10 ? `0${count}` : `${count}`
+}
 </script>
 
 <template>
-  <div>
+  <div class="roles-shell">
     <!-- Leadership & Architectural Process -->
     <section class="roles-section">
-      <div class="text-center mb-12">
-        <h2 class="roles-title font-weight-bold mb-4 mt-0">
+      <header class="roles-header">
+        <h2 class="roles-title">
           {{ content.leadershipTitle }}
         </h2>
 
-        <p class="role-description text-medium-emphasis mx-auto px-8">
+        <p class="role-description">
           {{ content.leadershipDesc }}
         </p>
+      </header>
+
+      <div class="roles-grid">
+        <v-card
+          v-for="(pillar, index) in content.pillars"
+          :key="pillar.title"
+          class="role-card"
+          variant="outlined"
+          elevation="0"
+        >
+          <div class="role-card-bar" aria-hidden="true" />
+
+          <div class="role-card-top">
+            <span class="role-card-index">{{ formatIndex(index) }}</span>
+            <v-avatar rounded="lg" size="40" class="role-avatar">
+              <v-icon :icon="pillar.icon" size="20" class="role-icon" />
+            </v-avatar>
+          </div>
+
+          <h3 class="role-card-title">
+            {{ pillar.title }}
+          </h3>
+
+          <p class="role-card-desc">
+            {{ pillar.description }}
+          </p>
+
+          <div class="role-card-footer">
+            <div class="role-chips-heading">
+              <span>{{ content.focusLabel }}</span>
+              <span class="role-chips-count">{{ formatCount(pillar.tools.length) }}</span>
+            </div>
+            <div class="role-chips">
+              <span v-for="tool in pillar.tools" :key="tool" class="role-chip">
+                <span class="role-chip-icon" aria-hidden="true">→</span>
+                <span class="role-chip-label">{{ tool }}</span>
+              </span>
+            </div>
+          </div>
+        </v-card>
       </div>
-
-      <v-row>
-        <v-col v-for="pillar in content.pillars" :key="pillar.title" cols="12" md="6" lg="4">
-          <v-card class="role-card h-100 pa-6" rounded="lg" variant="outlined" elevation="0">
-            <div class="d-flex align-center mb-4">
-              <v-avatar rounded="lg" size="44" class="role-avatar mr-3">
-                <v-icon :icon="pillar.icon" size="24" class="role-icon" />
-              </v-avatar>
-
-              <h3 class="text-subtitle-1 font-weight-bold">
-                {{ pillar.title }}
-              </h3>
-            </div>
-
-            <p class="text-body-2 text-medium-emphasis mb-4">
-              {{ pillar.description }}
-            </p>
-
-            <div class="d-flex flex-wrap ga-2">
-              <v-chip
-                v-for="tool in pillar.tools"
-                :key="tool"
-                size="small"
-                variant="tonal"
-                class="role-chip"
-              >
-                {{ tool }}
-              </v-chip>
-            </div>
-          </v-card>
-        </v-col>
-      </v-row>
     </section>
 
     <!-- Profile Section -->
-    <section class="mt-4 mb-12">
-      <v-card class="role-card pa-6" rounded="lg" variant="outlined" elevation="0">
+    <section class="roles-profile-section">
+      <v-card class="role-card role-profile-card" variant="outlined" elevation="0">
+        <div class="role-card-bar" aria-hidden="true" />
+
+        <div class="role-profile-header">
+          <div class="role-card-header">
+            <v-avatar rounded="lg" size="40" class="role-avatar">
+              <v-icon icon="mdi-account-tie" size="22" class="role-icon" />
+            </v-avatar>
+
+            <h3 class="role-card-title">
+              {{ content.profileTitle }}
+            </h3>
+          </div>
+
+          <span class="role-profile-badge">{{ content.profileBadge }}</span>
+        </div>
+
         <ul class="profile-list">
-          <li v-for="(item, index) in content.profile" :key="index">
-            <span class="profile-bullet">•</span>
+          <li v-for="(item, index) in content.profile" :key="index" class="profile-item">
+            <span class="profile-bullet">{{ formatIndex(index) }}</span>
             <span>{{ item }}</span>
           </li>
         </ul>

@@ -8,6 +8,25 @@
   --ds-font-size-body: 18px;
   --ds-line-height-body: 1.45;
 
+  /* Shared typography scale across host, Vue remote, and Angular remote */
+  --ds-text-brand: clamp(1.5rem, 2.2vw, 1.875rem);
+  --ds-leading-brand: 1.15;
+  --ds-text-title: clamp(1.375rem, 2.2vw, 1.75rem);
+  --ds-leading-title: 1.2;
+  --ds-tracking-title: -0.025em;
+  --ds-text-subtitle: clamp(0.9375rem, 1.1vw, 1rem);
+  --ds-leading-subtitle: 1.6;
+  --ds-text-card-title: clamp(1rem, 1.2vw, 1.125rem);
+  --ds-leading-card-title: 1.3;
+  --ds-tracking-card-title: -0.015em;
+  --ds-text-body-sm: 0.875rem;
+  --ds-leading-body-sm: 1.65;
+  --ds-text-meta: 0.75rem;
+  --ds-leading-meta: 1.4;
+  --ds-text-overline: 0.6875rem;
+  --ds-leading-overline: 1.3;
+  --ds-tracking-overline: 0.12em;
+
   --ds-color-text: #0f172a;
   --ds-color-text-muted: #475569;
   --ds-color-text-subtle: #64748b;
@@ -26,8 +45,17 @@
 
   --ds-shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.05);
   --ds-shadow-hover: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --ds-radius-card: 0.5rem;
+  --ds-radius-card: 0.75rem;
   --ds-transition-interactive: 200ms ease;
+
+  /* Shared spacing and card tokens across host, Vue remote, and Angular remote */
+  --ds-space-title-desc: 0.5rem;
+  --ds-space-header-body: 1.5rem;
+  --ds-space-section: 1.5rem;
+  --ds-space-card-gap: 1rem;
+  --ds-space-card-pad: 1.5rem;
+  --ds-space-card-pad-sm: 1rem;
+  --ds-space-card-content: 0.75rem;
 }
 
 @media (prefers-color-scheme: dark) {
