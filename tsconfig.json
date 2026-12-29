@@ -18,5 +18,5 @@
     "allowJs": true,
     "checkJs": false
   },
-  "include": ["src", "eslint.config.ts", "tailwind.config.ts", "vite.config.ts"]
+  "include": ["src", "eslint.config.ts", "tailwind.config.ts", "vite.config.ts", "vitest.config.ts"]
 }

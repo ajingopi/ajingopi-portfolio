@@ -84,7 +84,10 @@ match the deployed Vue `remoteEntry.js`.
 
 - `npm run format` formats supported files; `npm run format:check` checks them
   without changing files.
-- `npm run validate` runs formatting, lint, and TypeScript checks for both apps.
+- `npm run test:unit` runs host unit tests; `npm run test:all` runs unit tests
+  for both the host and Vue remote.
+- `npm run validate` runs formatting, lint, TypeScript checks, and unit tests
+  for both apps.
 - `npm run build`, `npm run build:vue`, and `npm run build:all` run validation
   before building.
 - Husky runs `npm run validate` before commits and pushes. The hooks are

@@ -32,6 +32,7 @@ export default function VueRolesPanel({ lang, active }: Props) {
   const langRef = useRef(lang)
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'loaded' | 'error'>('idle')
+  const [retryAttempt, setRetryAttempt] = useState(0)
 
   useEffect(() => {
     langRef.current = lang
@@ -63,7 +64,7 @@ export default function VueRolesPanel({ lang, active }: Props) {
     return () => {
       cancelled = true
     }
-  }, [active])
+  }, [active, retryAttempt])
 
   useEffect(() => {
     vueAppRef.current?.update(lang)
@@ -88,7 +89,9 @@ export default function VueRolesPanel({ lang, active }: Props) {
       {status === 'error' && (
         <div className="py-8 text-center">
           <p>Unable to load content.</p>
-          <button onClick={() => setStatus('idle')}>Retry</button>
+          <button type="button" onClick={() => setRetryAttempt((count) => count + 1)}>
+            Retry
+          </button>
         </div>
       )}
 
