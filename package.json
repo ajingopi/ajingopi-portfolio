@@ -19,7 +19,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "build:vue": "npm run build --prefix vue-remote",
-    "build:all": "npm run build && npm run build:vue && node scripts/copy-remote.mjs",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "build:all": "node scripts/build-all.mjs",
     "deploy": "npm run build:all && gh-pages -d dist --dotfiles"
   },
   "dependencies": {

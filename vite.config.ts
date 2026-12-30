@@ -3,9 +3,25 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { federation } from '@module-federation/vite'
 
+function appendVersionParam(url: string, version: string | undefined): string {
+  if (!version) return url
+  const separator = url.includes('?') ? '&' : '?'
+  return `${url}${separator}v=${encodeURIComponent(version)}`
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
   const isDevelopment = mode === 'development'
+
+  const baseVueRemoteEntry =
+    env.VITE_VUE_REMOTE_ENTRY ||
+    (isDevelopment
+      ? 'http://localhost:5174/remoteEntry.js'
+      : 'https://ajingopi.github.io/ajingopi-portfolio/vue-remote/remoteEntry.js')
+
+  const vueRemoteEntry = isDevelopment
+    ? baseVueRemoteEntry
+    : appendVersionParam(baseVueRemoteEntry, env.VITE_VUE_REMOTE_VERSION)
 
   return {
     base: env.VITE_BASE_PATH || (isDevelopment ? '/' : '/ajingopi-portfolio/'),
@@ -16,11 +32,7 @@ export default defineConfig(({ mode }) => {
           vue_remote: {
             type: 'module',
             name: 'vue_remote',
-            entry:
-              env.VITE_VUE_REMOTE_ENTRY ||
-              (isDevelopment
-                ? 'http://localhost:5174/remoteEntry.js'
-                : 'https://ajingopi.github.io/ajingopi-portfolio/vue-remote/remoteEntry.js'),
+            entry: vueRemoteEntry,
             entryGlobalName: 'vue_remote',
             shareScope: 'default',
           },

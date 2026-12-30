@@ -76,6 +76,14 @@ command enables CORS for its federated JavaScript chunks.
 npm run build:all
 ```
 
+`npm run build:all` (via `scripts/build-all.mjs`) runs the full automated
+production pipeline in order:
+
+1. Builds `vue-remote` first (including its formatting, lint, type-check, and unit tests).
+2. Computes a SHA-256 content hash of `vue-remote/dist/remoteEntry.js` and passes it as `VITE_VUE_REMOTE_VERSION` when building the React host, appending `?v=<hash>` to the production `vue_remote` entry URL. This prevents GitHub Pages' 10-minute `Cache-Control: max-age=600` cache from serving a stale `remoteEntry.js` that points to deleted chunks after a deployment.
+3. Copies `vue-remote/dist` into `dist/vue-remote` (`scripts/copy-remote.mjs`).
+4. Runs `npm run verify:dist` (`scripts/verify-dist.mjs`) to verify `.nojekyll`, `remoteEntry.js` exports, cache-busted host references, every referenced JS/CSS/font chunk on disk, and real local HTTP `200 OK` responses under `/ajingopi-portfolio/`.
+
 For GitHub Pages, the host base is `/ajingopi-portfolio/` and the Vue remote
 base is `/ajingopi-portfolio/vue-remote/`. The host's remote entry URL must
 match the deployed Vue `remoteEntry.js`.
@@ -88,25 +96,29 @@ match the deployed Vue `remoteEntry.js`.
   for both the host and Vue remote.
 - `npm run validate` runs formatting, lint, TypeScript checks, and unit tests
   for both apps.
+- `npm run verify:dist` verifies the built `dist/` bundle graph and serves it
+  locally to confirm zero 404s on host or Vue remote chunks.
 - `npm run build`, `npm run build:vue`, and `npm run build:all` run validation
-  before building.
+  before building. `npm run build:all` and `npm run deploy` automatically block
+  deployment if `verify:dist` fails.
 - Husky runs `npm run validate` before commits and pushes. The hooks are
   installed by `npm install`.
-- GitHub Actions runs the build on pushes and pull requests to `main`. To block
-  unvalidated changes from reaching `main`, require pull requests and the
+- GitHub Actions runs `npm run build:all` (validation, build, copy, and
+  `verify:dist`) on pushes and pull requests to `main`. To block unvalidated
+  changes from reaching `main`, require pull requests and the
   `Quality checks / validate-build` status check in branch protection, and
   restrict direct pushes in GitHub settings.
 
 ## Deploy
 
-- For static-hosting platforms (Netlify, Vercel, GitHub Pages, Cloudflare Pages):
-  - Build first: `npm run build`
-  - Deploy contents of `dist/`
-- The GitHub Pages build includes `.nojekyll` so Module Federation's underscore-prefixed
-  runtime assets are published for both the host and Vue remote. The deploy script
-  passes `--dotfiles` so `gh-pages` includes that marker.
-- Many personalization setups support a convenience deploy command:
-  - `npm run deploy` (publishes to https://ajingopi.github.io/ajingopi-portfolio/)
-- For Vercel, simply connect the repo and use:
-  - build command: `npm run build`
-  - output directory: `dist`
+- Always deploy using `npm run deploy` (for GitHub Pages) or `npm run build:all`
+  (for other static hosts). Do not deploy using `npm run build` alone, because
+  that skips building `vue-remote`, computing `VITE_VUE_REMOTE_VERSION`, copying
+  `dist/vue-remote`, and running `verify:dist`.
+- For GitHub Pages:
+  - Run `npm run deploy` (runs `npm run build:all` including `verify:dist`, then publishes `dist/` with `gh-pages -d dist --dotfiles` to https://ajingopi.github.io/ajingopi-portfolio/).
+  - `.nojekyll` is included so GitHub Pages serves underscore-prefixed Module Federation runtime assets.
+- For other static-hosting platforms (Netlify, Vercel, Cloudflare Pages):
+  - Build command: `npm run build:all`
+  - Output directory: `dist`
+- If `angular-remote` is updated separately, deploy it first (Vercel serves its `remoteEntry.js` with `Cache-Control: public, max-age=0, must-revalidate`) before verifying the live portfolio.

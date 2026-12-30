@@ -104,4 +104,45 @@ describe('host vite.config federation settings', () => {
       }),
     )
   })
+
+  it('appends VITE_VUE_REMOTE_VERSION cache-buster only in non-development builds', () => {
+    loadEnvMock.mockReturnValue({
+      VITE_VUE_REMOTE_ENTRY: 'https://cdn.example.com/vue/remoteEntry.js',
+      VITE_VUE_REMOTE_VERSION: 'abc123def456',
+    })
+
+    viteConfigFactory({
+      command: 'build',
+      mode: 'production',
+      isSsrBuild: false,
+      isPreview: false,
+    })
+
+    expect(federationMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        remotes: expect.objectContaining({
+          vue_remote: expect.objectContaining({
+            entry: 'https://cdn.example.com/vue/remoteEntry.js?v=abc123def456',
+          }),
+        }),
+      }),
+    )
+
+    viteConfigFactory({
+      command: 'serve',
+      mode: 'development',
+      isSsrBuild: false,
+      isPreview: false,
+    })
+
+    expect(federationMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        remotes: expect.objectContaining({
+          vue_remote: expect.objectContaining({
+            entry: 'https://cdn.example.com/vue/remoteEntry.js',
+          }),
+        }),
+      }),
+    )
+  })
 })
