@@ -34,14 +34,14 @@ const __mfImport = (src) =>
     : import(src);
 
 
-const __mfRemoteEntryPrefetchUrls = ["https://ajingopi.github.io/ajingopi-portfolio/vue-remote/remoteEntry.js","https://angular-remote-alpha.vercel.app/remoteEntry.js"];
+const __mfRemoteEntryPrefetchUrls = ["https://ajingopi.github.io/ajingopi-portfolio/vue-remote/remoteEntry.js?v=c416c9f56ee1","https://angular-remote-alpha.vercel.app/remoteEntry.js"];
 for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
   import(/* @vite-ignore */ __mfRemoteEntryPrefetchUrl).catch(() => {});
 }
 
 
 (async () => {
-  const __mfHostInit = await __mfImport("./hostInit-C_apQKr3.js");
+  const __mfHostInit = await __mfImport("./hostInit-C419bD2A.js");
   await __mfHostInit.__tla;
   const { initHost } = __mfHostInit;
   
@@ -49,7 +49,7 @@ for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
   
   const __mfPreloadRemote = (runtimeRemote, remote) => {
     
-    const remoteCacheKey = "virtual:mf:__mfe_internal__portfolio_host__mf_owner__56141001808924__mf_v__runtimeInit__mf_v__.js::" + remote;
+    const remoteCacheKey = "virtual:mf:__mfe_internal__portfolio_host__mf_owner__96986427786826__mf_v__runtimeInit__mf_v__.js::" + remote;
     const pendingKey = "__mf_pending__" + remoteCacheKey;
     if (!__mfModuleCache.remote[pendingKey]) {
       __mfModuleCache.remote[pendingKey] = runtime.loadRemote(runtimeRemote)
@@ -65,9 +65,9 @@ for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
     }
     return __mfModuleCache.remote[pendingKey];
   };
-  const __mfRemotePreloads = [__mfPreloadRemote("__mfe_internal__portfolio_host__mf_owner__56141001808924__angular_remote/projectsMount", "angular_remote/projectsMount")];
+  const __mfRemotePreloads = [__mfPreloadRemote("__mfe_internal__portfolio_host__mf_owner__96986427786826__angular_remote/projectsMount", "angular_remote/projectsMount")];
   await Promise.allSettled(__mfRemotePreloads);
-  const __mfPendingShares = await __mfImport("./pendingShares-Yvtg8-Ks.js").catch(() => undefined);
+  const __mfPendingShares = await __mfImport("./pendingShares-C9aqfsji.js").catch(() => undefined);
   if (__mfPendingShares && typeof __mfPendingShares.preloadPendingShares === "function") await __mfPendingShares.preloadPendingShares();
   if (__mfModuleCache.pendingShareLoads) {
     await Promise.all(__mfModuleCache.pendingShareLoads);
@@ -76,4 +76,4 @@ for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
   if (__mfReactServerModuleCache?.pendingShareLoads) {
     await Promise.all(__mfReactServerModuleCache.pendingShareLoads);
   }
-})().then(() => __mfImport("./index-YXT4ULSX.js"));
+})().then(() => __mfImport("./index-uQf3DTDr.js"));
