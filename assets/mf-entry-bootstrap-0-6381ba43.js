@@ -76,4 +76,4 @@ for (const __mfRemoteEntryPrefetchUrl of __mfRemoteEntryPrefetchUrls) {
   if (__mfReactServerModuleCache?.pendingShareLoads) {
     await Promise.all(__mfReactServerModuleCache.pendingShareLoads);
   }
-})().then(() => __mfImport("./index-CBFJzRjI.js"));
+})().then(() => __mfImport("./index-YXT4ULSX.js"));
