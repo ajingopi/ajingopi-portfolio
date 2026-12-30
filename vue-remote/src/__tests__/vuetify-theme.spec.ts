@@ -5,6 +5,8 @@ import { portfolioThemes } from '../styles/vuetify-theme'
 
 const designTokensPath = resolve(process.cwd(), '../src/styles/design-tokens.css')
 const remoteCssPath = resolve(process.cwd(), 'src/styles/remote.css')
+const rolesPanelPath = resolve(process.cwd(), 'src/components/RolesPanel.vue')
+const mdiSubsetPath = resolve(process.cwd(), 'src/styles/mdi-subset.css')
 
 function parseTokenBlock(css: string) {
   const tokens: Record<string, string> = {}
@@ -79,5 +81,16 @@ describe('vuetify-theme alignment with shared design tokens', () => {
     expect(remoteCss).toContain('var(--ds-space-card-gap)')
     expect(remoteCss).toContain('var(--ds-space-card-pad)')
     expect(remoteCss).toContain('var(--ds-space-card-content)')
+  })
+
+  it('includes every mdi-* icon used by RolesPanel.vue in mdi-subset.css', () => {
+    const rolesPanelSource = readFileSync(rolesPanelPath, 'utf8')
+    const mdiSubsetCss = readFileSync(mdiSubsetPath, 'utf8')
+    const usedIcons = new Set(rolesPanelSource.match(/mdi-[a-z0-9-]+/g) ?? [])
+
+    expect(usedIcons.size).toBeGreaterThan(0)
+    for (const icon of usedIcons) {
+      expect(mdiSubsetCss).toContain(`.${icon}::before`)
+    }
   })
 })

@@ -1,31 +1,65 @@
+import architectureIllustration from './assets/architecture-illustration.jpg'
 import profilePic from './assets/profile.png'
-import { SiAngular, SiGithub, SiReact } from 'react-icons/si'
-import { SlGlobe } from 'react-icons/sl'
+import {
+  SiAngular,
+  SiBootstrap,
+  SiClaude,
+  SiFigma,
+  SiGit,
+  SiGithub,
+  SiGithubcopilot,
+  SiGooglegemini,
+  SiJest,
+  SiJira,
+  SiMongodb,
+  SiMui,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiNuxt,
+  SiOpenai,
+  SiPython,
+  SiRadixui,
+  SiReact,
+  SiShadcnui,
+  SiTailwindcss,
+  SiTypescript,
+  SiUbuntu,
+  SiV0,
+  SiVite,
+  SiVuedotjs,
+} from 'react-icons/si'
 import { BiLogoVuejs } from 'react-icons/bi'
 
 import {
+  Bot,
+  Boxes,
+  BrainCircuit,
   BriefcaseBusiness,
   CircleUserRound,
-  ShieldCheck,
-  Target,
-  MessageSquare,
+  Code2,
+  Database,
+  Download,
+  ExternalLink,
+  FolderCode,
+  Globe,
   Globe2,
   GraduationCap,
+  Kanban,
   Languages,
-  Database,
-  Zap,
-  Download,
-  FolderCode,
-  Menu,
-  X,
   Mail,
-  Phone,
   MapPin,
-  Briefcase,
-  ExternalLink,
+  Menu,
+  MousePointerClick,
+  Palette,
+  Phone,
+  Settings,
   Sparkles,
+  Target,
+  Terminal,
+  Waypoints,
+  X,
 } from 'lucide-react'
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
+import { useEffect, useState, type ComponentType, type Dispatch, type SetStateAction } from 'react'
 import ReactGA from 'react-ga4'
 import myCV from './assets/Ajin_Gopi_CV_ATS.pdf'
 import myCV_DE from './assets/Ajin_Gopi_CV_ATS_DE.pdf'
@@ -45,12 +79,9 @@ const translations = {
     closeMenu: 'Close menu',
     downloadCv: 'Download CV (EN)',
     openToWorkBadge: 'Open to Opportunities',
-    openToWorkHeadline: 'Open to Senior Frontend & Fullstack Roles',
-    openToWorkDesc:
-      'Available for Senior Frontend Developer or Senior Fullstack Developer positions with a strong Frontend focus.',
     openToWorkRole1: 'Senior Frontend Developer',
     openToWorkRole2: 'Senior Fullstack Developer (Frontend Focus)',
-    coreFrameworks: 'Core Frameworks',
+    coreFrameworks: 'Frameworks',
     uiDesign: 'UI & Design',
     engineering: 'Engineering',
     backendTitle: 'Technical Versatility & Full-Stack Context',
@@ -64,7 +95,7 @@ const translations = {
     communicationDesc:
       'Leveraging native-level English for global leadership while actively integrating into the German professional landscape.',
     englishTitle: 'English',
-    englishTag: 'Proficient in English',
+    englishTag: 'Fluent',
     englishSkill1: 'Advanced Reading, Writing & Speaking',
     englishSkill2: 'Direct Stakeholder & Client Collaboration',
     deutschTitle: 'Deutsch',
@@ -83,12 +114,9 @@ const translations = {
     closeMenu: 'Menü schließen',
     downloadCv: 'CV herunterladen (DE)',
     openToWorkBadge: 'Offen für neue Rollen',
-    openToWorkHeadline: 'Offen für Senior Frontend- & Fullstack-Rollen',
-    openToWorkDesc:
-      'Verfügbar für Positionen als Senior Frontend Developer oder Senior Fullstack Developer mit starkem Frontend-Fokus.',
     openToWorkRole1: 'Senior Frontend Developer',
     openToWorkRole2: 'Senior Fullstack Developer (Frontend-Fokus)',
-    coreFrameworks: 'Kern-Frameworks',
+    coreFrameworks: 'Frameworks',
     uiDesign: 'UI & Design',
     engineering: 'Ingenieurwesen',
     backendTitle: 'Technische Vielseitigkeit & Full-Stack-Kontext',
@@ -102,7 +130,7 @@ const translations = {
     communicationDesc:
       'Meine native englische Sprachkompetenz für globale Führung nutzen, während ich mich aktiv in die deutsche Fachlandschaft integriere.',
     englishTitle: 'Englisch',
-    englishTag: 'Verhandlungssicher in Englisch',
+    englishTag: 'Gute Kenntnisse',
     englishSkill1: 'Fortgeschrittene Text-, Schreib- und Sprachfertigkeit',
     englishSkill2: 'Direkte Zusammenarbeit mit Stakeholdern & Kunden',
     deutschTitle: 'Deutsch',
@@ -117,8 +145,122 @@ const translations = {
 type Language = keyof typeof translations
 type Tab = 'profile' | 'roles' | 'projects'
 
-const SkillBadge = ({ text }: { text: string }) => (
-  <span className="ds-meta ds-chip px-2 py-1 font-mono">{text}</span>
+type IconComponent = ComponentType<{ className?: string; 'aria-hidden'?: boolean }>
+
+type SkillItem = {
+  name: string
+  icon: IconComponent
+  colorClass: string
+}
+
+const coreFrameworkItems: readonly SkillItem[] = [
+  { name: 'React', icon: SiReact, colorClass: 'text-sky-500 dark:text-sky-400' },
+  { name: 'Vue 2', icon: SiVuedotjs, colorClass: 'text-emerald-600 dark:text-emerald-400' },
+  { name: 'Angular', icon: SiAngular, colorClass: 'text-red-600 dark:text-red-400' },
+  { name: 'TypeScript', icon: SiTypescript, colorClass: 'text-blue-600 dark:text-blue-400' },
+  { name: 'Jest', icon: SiJest, colorClass: 'text-rose-600 dark:text-rose-400' },
+  { name: 'Next.js', icon: SiNextdotjs, colorClass: 'text-slate-900 dark:text-slate-100' },
+  { name: 'Nuxt', icon: SiNuxt, colorClass: 'text-emerald-500 dark:text-emerald-400' },
+  { name: 'Vite', icon: SiVite, colorClass: 'text-violet-600 dark:text-violet-400' },
+]
+
+const uiDesignItems: readonly SkillItem[] = [
+  { name: 'Bootstrap', icon: SiBootstrap, colorClass: 'text-purple-600 dark:text-purple-400' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, colorClass: 'text-cyan-500 dark:text-cyan-400' },
+  { name: 'MUI', icon: SiMui, colorClass: 'text-blue-600 dark:text-blue-400' },
+  { name: 'Shadcn UI', icon: SiShadcnui, colorClass: 'text-slate-900 dark:text-slate-100' },
+  { name: 'Radix UI', icon: SiRadixui, colorClass: 'text-slate-900 dark:text-slate-100' },
+  { name: 'Figma', icon: SiFigma, colorClass: 'text-orange-500 dark:text-orange-400' },
+]
+
+const engineeringItems: readonly SkillItem[] = [
+  { name: 'Kanban', icon: Kanban, colorClass: 'text-blue-600 dark:text-blue-400' },
+  { name: 'JIRA', icon: SiJira, colorClass: 'text-blue-600 dark:text-blue-400' },
+  { name: 'Git', icon: SiGit, colorClass: 'text-orange-600 dark:text-orange-400' },
+  { name: 'GitHub', icon: SiGithub, colorClass: 'text-slate-900 dark:text-slate-100' },
+  { name: 'Browserstack', icon: Globe, colorClass: 'text-amber-600 dark:text-amber-400' },
+  { name: 'Ubuntu', icon: SiUbuntu, colorClass: 'text-orange-600 dark:text-orange-400' },
+]
+
+const backendHighlights: readonly SkillItem[] = [
+  {
+    name: 'API Design & Integration',
+    icon: Waypoints,
+    colorClass: 'text-blue-600 dark:text-blue-400',
+  },
+  {
+    name: 'Node.js / Express',
+    icon: SiNodedotjs,
+    colorClass: 'text-emerald-600 dark:text-emerald-400',
+  },
+  { name: 'Python / PHP', icon: SiPython, colorClass: 'text-blue-600 dark:text-blue-400' },
+  {
+    name: 'MongoDB / MySQL',
+    icon: SiMongodb,
+    colorClass: 'text-emerald-600 dark:text-emerald-400',
+  },
+  {
+    name: 'Monolithic & Microservice Architecture',
+    icon: Boxes,
+    colorClass: 'text-slate-600 dark:text-slate-300',
+  },
+  {
+    name: 'Open to Full-Stack Projects',
+    icon: Target,
+    colorClass: 'text-blue-600 dark:text-blue-400',
+  },
+]
+
+const aiTools: readonly SkillItem[] = [
+  { name: 'Claude', icon: SiClaude, colorClass: 'text-orange-600 dark:text-orange-400' },
+  { name: 'Cursor', icon: MousePointerClick, colorClass: 'text-slate-700 dark:text-slate-200' },
+  {
+    name: 'GitHub Copilot',
+    icon: SiGithubcopilot,
+    colorClass: 'text-slate-900 dark:text-slate-100',
+  },
+  { name: 'Codex', icon: Terminal, colorClass: 'text-slate-700 dark:text-slate-200' },
+  { name: 'Gemini', icon: SiGooglegemini, colorClass: 'text-blue-600 dark:text-blue-400' },
+  { name: 'ChatGPT', icon: SiOpenai, colorClass: 'text-slate-900 dark:text-slate-100' },
+  { name: 'DeepSeek', icon: BrainCircuit, colorClass: 'text-blue-600 dark:text-blue-400' },
+  { name: 'Cline', icon: Bot, colorClass: 'text-slate-700 dark:text-slate-200' },
+  { name: 'v0', icon: SiV0, colorClass: 'text-slate-900 dark:text-slate-100' },
+]
+
+const SkillBadge = ({ item }: { item: SkillItem }) => {
+  const Icon = item.icon
+  return (
+    <span className="ds-meta ds-chip inline-flex items-center gap-1.5 px-2.5 py-1 font-mono">
+      <Icon className={`h-3.5 w-3.5 shrink-0 ${item.colorClass}`} aria-hidden={true} />
+      <span>{item.name}</span>
+    </span>
+  )
+}
+
+const UkFlagIcon = () => (
+  <svg
+    viewBox="0 0 28 20"
+    className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-slate-900/15 dark:ring-white/15"
+    aria-hidden="true"
+  >
+    <rect width="28" height="20" fill="#012169" />
+    <path d="M0 0L28 20M28 0L0 20" stroke="#ffffff" strokeWidth="4" />
+    <path d="M0 0L28 20M28 0L0 20" stroke="#C8102E" strokeWidth="2" />
+    <path d="M14 0V20M0 10H28" stroke="#ffffff" strokeWidth="6" />
+    <path d="M14 0V20M0 10H28" stroke="#C8102E" strokeWidth="3.5" />
+  </svg>
+)
+
+const GermanyFlagIcon = () => (
+  <svg
+    viewBox="0 0 28 20"
+    className="h-3.5 w-5 shrink-0 rounded-[2px] ring-1 ring-slate-900/15 dark:ring-white/15"
+    aria-hidden="true"
+  >
+    <rect width="28" height="6.67" y="0" fill="#111827" />
+    <rect width="28" height="6.67" y="6.67" fill="#DD0000" />
+    <rect width="28" height="6.67" y="13.33" fill="#FFCE00" />
+  </svg>
 )
 
 type TopNavProps = {
@@ -169,8 +311,8 @@ const TopNav = ({ lang, setLang, sendGaEvent, activeTab, setActiveTab }: TopNavP
     }
   }
 
-  const handleLanguageToggle = () => {
-    const next: Language = lang === 'EN' ? 'DE' : 'EN'
+  const handleLanguageSelect = (next: Language) => {
+    if (lang === next) return
     setLang(next)
     sendGaEvent('UI', 'Language Toggle', next)
   }
@@ -202,7 +344,7 @@ const TopNav = ({ lang, setLang, sendGaEvent, activeTab, setActiveTab }: TopNavP
             </div>
           </div>
 
-          {/* Right: Desktop Tabs + Language Toggle */}
+          {/* Right: Desktop Tabs + EN/DE Language Switcher */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div
               id="portfolio-tabs"
@@ -234,16 +376,41 @@ const TopNav = ({ lang, setLang, sendGaEvent, activeTab, setActiveTab }: TopNavP
               })}
             </div>
 
-            <button
-              type="button"
-              onClick={handleLanguageToggle}
-              aria-label="Toggle language"
-              title="Toggle language"
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition-colors hover:border-blue-300 hover:text-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-blue-700 dark:hover:text-blue-400"
+            <fieldset
+              aria-label="Language switcher"
+              className="m-0 inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50/90 p-0.5 shadow-2xs dark:border-slate-700 dark:bg-slate-800/80"
             >
-              <SlGlobe className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{lang}</span>
-            </button>
+              <Globe
+                className="ml-2 h-3.5 w-3.5 shrink-0 text-slate-500 dark:text-slate-400"
+                aria-hidden="true"
+              />
+              <div className="relative grid grid-cols-2 items-center">
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-full bg-blue-600 shadow-2xs transition-transform duration-200 ease-out dark:bg-blue-500 ${
+                    lang === 'DE' ? 'translate-x-full' : 'translate-x-0'
+                  }`}
+                />
+                {(['EN', 'DE'] as const).map((code) => {
+                  const isActive = lang === code
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      aria-pressed={isActive}
+                      onClick={() => handleLanguageSelect(code)}
+                      className={`relative z-10 cursor-pointer rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
+                        isActive
+                          ? 'text-white'
+                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                      }`}
+                    >
+                      {code}
+                    </button>
+                  )
+                })}
+              </div>
+            </fieldset>
           </div>
         </div>
       </header>
@@ -332,8 +499,18 @@ const ProfileSidebar = ({ lang, sendGaEvent }: ProfileSidebarProps) => {
       aria-label="Personal information"
       className="ds-card flex flex-col gap-[var(--ds-space-card-gap)]"
     >
-      {/* Profile Photo & Primary Framework Icons */}
-      <div className="flex flex-col items-center gap-4 text-center">
+      {/* Open-to-Opportunities Status, Profile Photo, Primary Frameworks & Target Roles */}
+      <div className="flex flex-col items-center gap-3.5 text-center">
+        <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 dark:border-slate-700 dark:bg-slate-800/70">
+          <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          </span>
+          <span className="ds-overline font-mono font-semibold text-slate-600 dark:text-slate-300">
+            {t.openToWorkBadge}
+          </span>
+        </div>
+
         <div className="relative">
           <img
             src={profilePic}
@@ -364,45 +541,16 @@ const ProfileSidebar = ({ lang, sendGaEvent }: ProfileSidebarProps) => {
             Vue
           </span>
         </div>
-      </div>
 
-      {/* Beautiful Open-to-Opportunities Card */}
-      <section
-        aria-label={t.openToWorkBadge}
-        className="relative overflow-hidden rounded-[calc(var(--ds-radius-card)-2px)] border border-emerald-200/90 bg-gradient-to-br from-emerald-50/90 via-white to-blue-50/80 p-[var(--ds-space-card-pad-sm)] shadow-2xs dark:border-emerald-800/70 dark:from-emerald-950/40 dark:via-slate-800/90 dark:to-blue-950/40"
-      >
-        <div className="mb-2 flex items-center gap-2">
-          <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-          </span>
-          <span className="ds-overline font-mono font-semibold text-emerald-700 dark:text-emerald-300">
-            {t.openToWorkBadge}
-          </span>
-        </div>
-
-        <h3 className="ds-card-title mb-2 flex items-start gap-2 font-bold text-slate-900 dark:text-white">
-          <Briefcase
-            size={16}
-            aria-hidden="true"
-            className="mt-0.5 shrink-0 text-blue-600 dark:text-blue-400"
-          />
-          <span>{t.openToWorkHeadline}</span>
-        </h3>
-
-        <p className="ds-body-sm ds-card-muted mb-[var(--ds-space-card-content)]">
-          {t.openToWorkDesc}
-        </p>
-
-        <div className="flex flex-wrap gap-2">
-          <span className="ds-meta inline-flex items-center rounded-md border border-blue-200/80 bg-blue-50/90 px-2.5 py-1 font-semibold text-blue-700 dark:border-blue-800/80 dark:bg-blue-950/60 dark:text-blue-300">
+        <div className="flex flex-wrap justify-center gap-2">
+          <span className="ds-meta inline-flex items-center rounded-md border border-slate-200 bg-slate-50/80 px-2.5 py-1 font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
             {t.openToWorkRole1}
           </span>
-          <span className="ds-meta inline-flex items-center rounded-md border border-emerald-200/80 bg-emerald-50/90 px-2.5 py-1 font-semibold text-emerald-700 dark:border-emerald-800/80 dark:bg-emerald-950/60 dark:text-emerald-300">
+          <span className="ds-meta inline-flex items-center rounded-md border border-slate-200 bg-slate-50/80 px-2.5 py-1 font-medium text-slate-700 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200">
             {t.openToWorkRole2}
           </span>
         </div>
-      </section>
+      </div>
 
       {/* Contact & Personal Details */}
       <div className="ds-meta ds-card-muted space-y-2.5 border-t border-[var(--ds-color-border-subtle)] pt-[var(--ds-space-card-gap)] font-mono">
@@ -469,104 +617,113 @@ const TechnicalStack = ({ lang }: { lang: Language }) => {
   return (
     <section className="ds-card-grid sm:grid-cols-3">
       <div className="ds-card ds-card-interactive">
-        <h3 className="ds-overline mb-[var(--ds-space-card-content)] font-bold text-blue-600 dark:text-blue-400">
-          {t.coreFrameworks}
+        <h3 className="ds-overline mb-[var(--ds-space-card-content)] flex items-center gap-2 font-bold text-blue-600 dark:text-blue-400">
+          <Code2 size={15} aria-hidden="true" className="shrink-0" />
+          <span>{t.coreFrameworks}</span>
         </h3>
-        <div className="flex flex-wrap gap-2">
-          {['React', 'Vue 2', 'Angular', 'TypeScript', 'Jest', 'Next.js', 'Nuxt', 'Vite'].map(
-            (s) => (
-              <SkillBadge key={s} text={s} />
-            ),
-          )}
-        </div>
+        <ul className="space-y-2">
+          {coreFrameworkItems.map((item) => {
+            const Icon = item.icon
+            return (
+              <li
+                key={item.name}
+                className="ds-body-sm flex items-center gap-2.5 font-medium text-slate-700 dark:text-slate-200"
+              >
+                <Icon className={`h-4 w-4 shrink-0 ${item.colorClass}`} aria-hidden={true} />
+                <span>{item.name}</span>
+              </li>
+            )
+          })}
+        </ul>
       </div>
+
       <div className="ds-card ds-card-interactive">
-        <h3 className="ds-overline mb-[var(--ds-space-card-content)] font-bold text-blue-600 dark:text-blue-400">
-          {t.uiDesign}
+        <h3 className="ds-overline mb-[var(--ds-space-card-content)] flex items-center gap-2 font-bold text-blue-600 dark:text-blue-400">
+          <Palette size={15} aria-hidden="true" className="shrink-0" />
+          <span>{t.uiDesign}</span>
         </h3>
-        <div className="flex flex-wrap gap-2">
-          {['Bootstrap', 'Tailwind CSS', 'MUI', 'Shadcn UI', 'Radix UI', 'Figma'].map((s) => (
-            <SkillBadge key={s} text={s} />
-          ))}
-        </div>
+        <ul className="space-y-2">
+          {uiDesignItems.map((item) => {
+            const Icon = item.icon
+            return (
+              <li
+                key={item.name}
+                className="ds-body-sm flex items-center gap-2.5 font-medium text-slate-700 dark:text-slate-200"
+              >
+                <Icon className={`h-4 w-4 shrink-0 ${item.colorClass}`} aria-hidden={true} />
+                <span>{item.name}</span>
+              </li>
+            )
+          })}
+        </ul>
       </div>
+
       <div className="ds-card ds-card-interactive">
-        <h3 className="ds-overline mb-[var(--ds-space-card-content)] font-bold text-blue-600 dark:text-blue-400">
-          {t.engineering}
+        <h3 className="ds-overline mb-[var(--ds-space-card-content)] flex items-center gap-2 font-bold text-blue-600 dark:text-blue-400">
+          <Settings size={15} aria-hidden="true" className="shrink-0" />
+          <span>{t.engineering}</span>
         </h3>
-        <div className="flex flex-wrap gap-2">
-          {['Kanban', 'JIRA', 'Git', 'GitHub', 'Browserstack', 'Ubuntu'].map((s) => (
-            <SkillBadge key={s} text={s} />
-          ))}
-        </div>
+        <ul className="space-y-2">
+          {engineeringItems.map((item) => {
+            const Icon = item.icon
+            return (
+              <li
+                key={item.name}
+                className="ds-body-sm flex items-center gap-2.5 font-medium text-slate-700 dark:text-slate-200"
+              >
+                <Icon className={`h-4 w-4 shrink-0 ${item.colorClass}`} aria-hidden={true} />
+                <span>{item.name}</span>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
 }
 
-const aiTools = [
-  'Claude',
-  'Cursor',
-  'GitHub Copilot',
-  'Codex',
-  'Gemini',
-  'ChatGPT',
-  'DeepSeek',
-  'Cline',
-  'v0',
-] as const
-
 const BackendContext = ({ lang }: { lang: Language }) => {
   const t = translations[lang]
   return (
     <section className="ds-card">
-      <div className="ds-section-header">
-        <h2 className="ds-card-title flex items-center gap-2 font-bold text-slate-900 dark:text-white">
-          <Database
-            size={16}
-            aria-hidden="true"
-            className="shrink-0 text-blue-600 dark:text-blue-400"
-          />
-          <span>{t.backendTitle}</span>
-        </h2>
-        <p className="ds-body-sm ds-section-desc">{t.backendDesc}</p>
-      </div>
-      <div className="ds-card-grid sm:grid-cols-2">
-        <div className="ds-card-sub ds-card-interactive">
-          <div className="ds-body-sm ds-card-muted space-y-2">
-            <div className="flex items-center gap-2">
-              <Zap size={14} aria-hidden="true" className="shrink-0 text-amber-500" />
-              <span>Python / PHP</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Zap size={14} aria-hidden="true" className="shrink-0 text-green-500" />
-              <span>Node.js / Express</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Zap size={14} aria-hidden="true" className="shrink-0 text-purple-500" />
-              <span>MongoDB / MySQL</span>
-            </div>
-          </div>
+      <div className="mb-[var(--ds-space-header-body)] grid grid-cols-1 items-center gap-5 md:grid-cols-[minmax(0,1fr)_220px]">
+        <div className="text-left">
+          <h2 className="ds-card-title flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+            <Database
+              size={16}
+              aria-hidden="true"
+              className="shrink-0 text-blue-600 dark:text-blue-400"
+            />
+            <span>{t.backendTitle}</span>
+          </h2>
+          <p className="ds-body-sm ds-section-desc">{t.backendDesc}</p>
         </div>
 
-        <div className="ds-card-sub ds-card-interactive">
-          <div className="ds-body-sm ds-card-muted space-y-2">
-            <div className="flex items-center gap-2">
-              <ShieldCheck size={14} aria-hidden="true" className="shrink-0 text-emerald-500" />
-              <span>Monolithic & Microservice Architecture</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <MessageSquare size={14} aria-hidden="true" className="shrink-0 text-blue-500" />
-              <span>API Design & Integration</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Target size={14} aria-hidden="true" className="shrink-0 text-orange-500" />
-              <span className="font-medium text-emerald-600 dark:text-emerald-400">
-                Open to Full-Stack Projects
-              </span>
-            </div>
+        <div className="flex justify-center md:justify-end">
+          <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white p-1.5 shadow-2xs dark:border-slate-700/80 dark:bg-slate-900/80">
+            <img
+              src={architectureIllustration}
+              alt=""
+              aria-hidden="true"
+              className="h-auto w-full max-w-[220px] rounded-lg object-cover dark:opacity-90"
+            />
           </div>
         </div>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {backendHighlights.map((item) => {
+          const Icon = item.icon
+          return (
+            <span
+              key={item.name}
+              className="ds-meta inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-800 shadow-2xs dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200"
+            >
+              <Icon className={`h-3.5 w-3.5 shrink-0 ${item.colorClass}`} aria-hidden={true} />
+              <span>{item.name}</span>
+            </span>
+          )
+        })}
       </div>
 
       {/* AI-Assisted Development Context */}
@@ -587,7 +744,7 @@ const BackendContext = ({ lang }: { lang: Language }) => {
         <p className="ds-body-sm ds-card-muted mb-[var(--ds-space-card-content)]">{t.aiDesc}</p>
         <div className="flex flex-wrap gap-2">
           {aiTools.map((tool) => (
-            <SkillBadge key={tool} text={tool} />
+            <SkillBadge key={tool.name} item={tool} />
           ))}
         </div>
       </div>
@@ -614,8 +771,9 @@ const LanguageStatus = ({ lang }: { lang: Language }) => {
         {/* English - Professional */}
         <div className="ds-card-sub ds-card-interactive">
           <div className="mb-[var(--ds-space-card-content)] flex flex-wrap items-center justify-between gap-2">
-            <h3 className="ds-card-title font-bold text-slate-900 dark:text-white">
-              {t.englishTitle}
+            <h3 className="ds-card-title flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+              <UkFlagIcon />
+              <span>{t.englishTitle}</span>
             </h3>
             <span className="ds-overline rounded bg-blue-500/10 px-2 py-0.5 font-mono font-semibold text-blue-600 dark:text-blue-400">
               {t.englishTag}
@@ -670,8 +828,9 @@ const LanguageStatus = ({ lang }: { lang: Language }) => {
         {/* German - Strategic Learning */}
         <div className="ds-card-sub ds-card-interactive">
           <div className="mb-[var(--ds-space-card-content)] flex flex-wrap items-center justify-between gap-2">
-            <h3 className="ds-card-title font-bold text-slate-900 dark:text-white">
-              {t.deutschTitle}
+            <h3 className="ds-card-title flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+              <GermanyFlagIcon />
+              <span>{t.deutschTitle}</span>
             </h3>
             <span className="ds-overline rounded bg-emerald-500/10 px-2 py-0.5 font-mono font-semibold text-emerald-700 dark:text-emerald-400">
               {t.deutschTag}

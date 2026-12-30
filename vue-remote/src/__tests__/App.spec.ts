@@ -1,16 +1,21 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createVuetify } from 'vuetify'
-import * as components from 'vuetify/components'
-import * as directives from 'vuetify/directives'
+import { VApp, VAvatar, VBtn, VCard, VIcon, VMain } from 'vuetify/components'
 
 import App from '../App.vue'
 import { portfolioThemes } from '../styles/vuetify-theme'
 
 function mountApp() {
   const vuetify = createVuetify({
-    components,
-    directives,
+    components: {
+      VApp,
+      VAvatar,
+      VBtn,
+      VCard,
+      VIcon,
+      VMain,
+    },
     theme: {
       defaultTheme: 'light',
       themes: portfolioThemes,

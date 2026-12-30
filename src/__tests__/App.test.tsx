@@ -74,21 +74,27 @@ describe('App', () => {
     expect(
       within(profileSidebar).getByRole('link', { name: 'Download CV (DE)' }),
     ).toBeInTheDocument()
+    expect(within(profileSidebar).getByText('Offen für neue Rollen')).toBeInTheDocument()
+    expect(
+      within(profileSidebar).queryByText('Offen für Senior Frontend- & Fullstack-Rollen'),
+    ).not.toBeInTheDocument()
     expect(within(profileSidebar).getByText('Senior Frontend Developer')).toBeInTheDocument()
     expect(
       within(profileSidebar).getByText('Senior Fullstack Developer (Frontend-Fokus)'),
     ).toBeInTheDocument()
 
-    expect(screen.getByRole('heading', { name: 'Kern-Frameworks' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Frameworks' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'UI & Design' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Ingenieurwesen' })).toBeInTheDocument()
     expect(screen.getByText('TypeScript')).toBeInTheDocument()
     expect(screen.getByText('Technische Vielseitigkeit & Full-Stack-Kontext')).toBeInTheDocument()
+    expect(document.querySelectorAll('img')).toHaveLength(2)
     expect(screen.getByRole('heading', { name: 'KI-gestützte Entwicklung' })).toBeInTheDocument()
     expect(screen.getByText('Seit 2023')).toBeInTheDocument()
     expect(screen.getByText('GitHub Copilot')).toBeInTheDocument()
     expect(screen.getByText('Cursor')).toBeInTheDocument()
     expect(screen.getByText('Kommunikation')).toBeInTheDocument()
+    expect(screen.getByText('Gute Kenntnisse')).toBeInTheDocument()
     expect(screen.getByText(`© ${new Date().getFullYear()} Ajin Gopi`)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Quellcode auf GitHub ansehen' })).toHaveAttribute(
       'href',
@@ -108,23 +114,32 @@ describe('App', () => {
     const user = userEvent.setup()
     render(<App />)
 
-    const toggleButton = screen.getByRole('button', { name: 'Toggle language' })
-    expect(toggleButton).toHaveTextContent('DE')
+    const languageGroup = screen.getByRole('group', { name: 'Language switcher' })
+    const enButton = within(languageGroup).getByRole('button', { name: 'EN' })
+    const deButton = within(languageGroup).getByRole('button', { name: 'DE' })
+    expect(enButton).toHaveAttribute('aria-pressed', 'false')
+    expect(deButton).toHaveAttribute('aria-pressed', 'true')
 
-    await user.click(toggleButton)
+    // Clicking the already-active language does not emit duplicate analytics
+    await user.click(deButton)
+    expect(gaEventMock).not.toHaveBeenCalled()
 
-    expect(toggleButton).toHaveTextContent('EN')
+    await user.click(enButton)
+
+    expect(enButton).toHaveAttribute('aria-pressed', 'true')
+    expect(deButton).toHaveAttribute('aria-pressed', 'false')
     expect(within(screen.getByRole('banner')).getByText('Frontend Architect')).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: 'Profile' })).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: 'Roles and Responsibilities' })).toBeInTheDocument()
     expect(screen.getByRole('tab', { name: 'Projects' })).toBeInTheDocument()
     expect(screen.getByText('Open to Opportunities')).toBeInTheDocument()
     expect(screen.getByText('Senior Fullstack Developer (Frontend Focus)')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Core Frameworks' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Frameworks' })).toBeInTheDocument()
     expect(screen.getByText('Technical Versatility & Full-Stack Context')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'AI-Assisted Development' })).toBeInTheDocument()
     expect(screen.getByText('Since 2023')).toBeInTheDocument()
     expect(screen.getByText('Communication')).toBeInTheDocument()
+    expect(screen.getByText('Fluent')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Download CV (EN)' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'View source on GitHub' })).toHaveAttribute(
       'href',
@@ -146,8 +161,9 @@ describe('App', () => {
       label: 'CV EN',
     })
 
-    await user.click(toggleButton)
-    expect(toggleButton).toHaveTextContent('DE')
+    await user.click(deButton)
+    expect(enButton).toHaveAttribute('aria-pressed', 'false')
+    expect(deButton).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByTestId('vue-roles-panel')).toHaveAttribute('data-lang', 'DE')
     expect(screen.getByTestId('angular-projects-panel')).toHaveAttribute('data-lang', 'DE')
   })
@@ -172,7 +188,7 @@ describe('App', () => {
 
     await user.click(rolesTab)
     expect(rolesTab).toHaveAttribute('aria-selected', 'true')
-    expect(screen.queryByRole('heading', { name: 'Kern-Frameworks' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Frameworks' })).not.toBeInTheDocument()
     expect(screen.getByTestId('vue-roles-panel')).toHaveAttribute('data-active', 'true')
     expect(screen.getByTestId('angular-projects-panel')).toHaveAttribute('data-active', 'false')
     expect(gaEventMock).toHaveBeenCalledWith({

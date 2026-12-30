@@ -1,0 +1,38 @@
+.mdi::before,
+.mdi-set {
+  display: inline-block;
+  font: normal normal normal 24px/1 'Material Design Icons';
+  font-size: inherit;
+  text-rendering: auto;
+  line-height: inherit;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mdi-account-group::before {
+  content: '\F0849';
+}
+
+.mdi-account-tie::before {
+  content: '\F0CE3';
+}
+
+.mdi-lightning-bolt::before {
+  content: '\F140B';
+}
+
+.mdi-magnify::before {
+  content: '\F0349';
+}
+
+.mdi-message-text::before {
+  content: '\F0369';
+}
+
+.mdi-shield-check::before {
+  content: '\F0565';
+}
+
+.mdi-target::before {
+  content: '\F04FE';
+}

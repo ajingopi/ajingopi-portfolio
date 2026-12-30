@@ -1,14 +1,11 @@
 import { createApp, defineComponent, h, ref } from 'vue'
 import { createVuetify } from 'vuetify'
-import * as components from 'vuetify/components'
-import * as directives from 'vuetify/directives'
-
-import { VApp, VMain } from 'vuetify/components'
+import { VApp, VAvatar, VCard, VIcon, VMain } from 'vuetify/components'
 
 import vuetifyStyles from 'vuetify/styles?inline'
 import designTokens from '../../../src/styles/design-tokens.css?inline'
 import remoteStyles from '../styles/remote.css?inline'
-import mdiStyles from '@mdi/font/css/materialdesignicons.css?inline'
+import mdiStyles from '../styles/mdi-subset.css?inline'
 import mdiFontUrl from '@mdi/font/fonts/materialdesignicons-webfont.woff2?url'
 import { portfolioThemes } from '../styles/vuetify-theme'
 
@@ -19,8 +16,13 @@ type Language = 'EN' | 'DE'
 const remoteMdiFontUrl = new URL(mdiFontUrl, import.meta.url).href
 
 const vuetify = createVuetify({
-  components,
-  directives,
+  components: {
+    VApp,
+    VAvatar,
+    VCard,
+    VIcon,
+    VMain,
+  },
 
   icons: {
     defaultSet: 'mdi',
@@ -65,11 +67,11 @@ export function mount(element: HTMLElement, initialLang: Language) {
 
   shadowRoot.appendChild(vuetifyStyle)
 
-  // 4. Inject MDI CSS and correct font asset URL
+  // 4. Inject subset MDI CSS and correct font asset URL
   const mdiStyle = document.createElement('style')
   const mdiFontStyle = document.createElement('style')
 
-  mdiStyle.textContent = mdiStyles.replace(/@font-face\s*\{[^}]*\}/, '')
+  mdiStyle.textContent = mdiStyles
 
   mdiFontStyle.textContent = `
     @font-face {
@@ -109,9 +111,9 @@ export function mount(element: HTMLElement, initialLang: Language) {
 
   app.use(vuetify)
   const colorScheme = window.matchMedia('(prefers-color-scheme: dark)')
-  vuetify.theme.global.name.value = colorScheme.matches ? 'dark' : 'light'
+  vuetify.theme.change(colorScheme.matches ? 'dark' : 'light')
   const updateColorScheme = (event: MediaQueryListEvent) => {
-    vuetify.theme.global.name.value = event.matches ? 'dark' : 'light'
+    vuetify.theme.change(event.matches ? 'dark' : 'light')
   }
   colorScheme.addEventListener('change', updateColorScheme)
   app.mount(mountPoint)

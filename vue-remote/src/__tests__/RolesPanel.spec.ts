@@ -1,16 +1,18 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createVuetify } from 'vuetify'
-import * as components from 'vuetify/components'
-import * as directives from 'vuetify/directives'
+import { VAvatar, VCard, VIcon } from 'vuetify/components'
 
 import RolesPanel from '../components/RolesPanel.vue'
 import { portfolioThemes } from '../styles/vuetify-theme'
 
 function mountRolesPanel(lang: 'EN' | 'DE') {
   const vuetify = createVuetify({
-    components,
-    directives,
+    components: {
+      VAvatar,
+      VCard,
+      VIcon,
+    },
     theme: {
       defaultTheme: 'light',
       themes: portfolioThemes,
