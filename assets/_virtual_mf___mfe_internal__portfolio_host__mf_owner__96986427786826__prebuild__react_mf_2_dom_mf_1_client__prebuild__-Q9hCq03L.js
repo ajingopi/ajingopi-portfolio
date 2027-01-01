@@ -1,1 +1,0 @@
-import"./_virtual_mf___mfe_internal__portfolio_host__mf_owner__96986427786826__loadShare__react__loadShare__.js-BVbPt5n0.js";import{a as e,i as t,n,r}from"./_virtual_mf___mfe_internal__portfolio_host__mf_owner__96986427786826__loadShare__react_mf_2_dom_mf_1_client__loadShare__.js-Dmwj6vlw.js";export{n as createRoot,e as default,r as hydrateRoot,t as version};
