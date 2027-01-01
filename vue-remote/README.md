@@ -1,54 +1,21 @@
 # vue-remote
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3 + Vuetify 4 Module Federation remote (`vue_remote`) exposing `./RolesPanel` for the `ajingopi-portfolio` React host.
 
-## Recommended IDE Setup
+## Architecture
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Federated entry**: `src/federation/roles-panel.ts` mounts `RolesPanel.vue` inside an isolated Shadow DOM root, creates a fresh Vuetify instance per mount, injects shared `--ds-*` tokens from `../src/styles/design-tokens.css` plus Vuetify and subset MDI styles, syncs `EN`/`DE` updates, and cleans up styles and media listeners on `unmount()`.
+- **Theme alignment**: `src/styles/vuetify-theme.ts` mirrors the host light/dark palette tokens.
+- **Environment variables**: `VITE_BASE_PATH` defaults to `/` in development and `/ajingopi-portfolio/vue-remote/` in production (see `.env.development.example` and `.env.production.example`).
 
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Scripts
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Run Unit Tests with [Vitest](https://vitest.dev/)
-
-```sh
-npm run test:unit
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
+npm run dev           # Local dev server on http://localhost:5174
+npm run format:check  # Check formatting with oxfmt
+npm run lint          # Run oxlint and eslint
+npm run type-check    # Run vue-tsc
+npm run test:unit -- --run  # Run Vitest unit and federation tests
+npm run build         # Run prebuild validation and build remoteEntry.js
 ```

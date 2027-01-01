@@ -128,4 +128,23 @@ describe('federation roles-panel mount', () => {
       ),
     ).toBe(false)
   })
+
+  it('regenerates the Vuetify theme stylesheet cleanly when remounted after unmount', async () => {
+    const consoleWarnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    mockMatchMedia(false)
+
+    const firstHandle = mount(container, 'DE')
+    await nextTick()
+    expect(container.shadowRoot?.querySelector('#vue-remote-theme')).not.toBeNull()
+    firstHandle.unmount()
+
+    const secondHandle = mount(container, 'EN')
+    await nextTick()
+    expect(container.shadowRoot?.querySelector('#vue-remote-theme')).not.toBeNull()
+    expect(container.shadowRoot?.textContent).toContain('Leadership & Architectural Process')
+    expect(consoleWarnSpy).not.toHaveBeenCalled()
+
+    secondHandle.unmount()
+    consoleWarnSpy.mockRestore()
+  })
 })

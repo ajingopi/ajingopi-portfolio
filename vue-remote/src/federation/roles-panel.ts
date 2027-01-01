@@ -14,31 +14,35 @@ import RolesPanel from '../components/RolesPanel.vue'
 type Language = 'EN' | 'DE'
 
 const remoteMdiFontUrl = new URL(mdiFontUrl, import.meta.url).href
+const themeStylesheetId = 'vue-remote-theme'
 
-const vuetify = createVuetify({
-  components: {
-    VApp,
-    VAvatar,
-    VCard,
-    VIcon,
-    VMain,
-  },
+function createRemoteVuetify() {
+  return createVuetify({
+    components: {
+      VApp,
+      VAvatar,
+      VCard,
+      VIcon,
+      VMain,
+    },
 
-  icons: {
-    defaultSet: 'mdi',
-  },
+    icons: {
+      defaultSet: 'mdi',
+    },
 
-  theme: {
-    defaultTheme: 'light',
-    themes: portfolioThemes,
-    stylesheetId: 'vue-remote-theme',
-    scope: '.vue-remote-root',
-  },
-})
+    theme: {
+      defaultTheme: 'light',
+      themes: portfolioThemes,
+      stylesheetId: themeStylesheetId,
+      scope: '.vue-remote-root',
+    },
+  })
+}
 
 export function mount(element: HTMLElement, initialLang: Language) {
-  // 1. Create Shadow DOM
+  // 1. Create or reuse Shadow DOM and clear any previous mount state
   const shadowRoot = element.shadowRoot ?? element.attachShadow({ mode: 'open' })
+  shadowRoot.replaceChildren()
 
   // 2. Reset inherited host styles
   const isolationStyle = document.createElement('style')
@@ -86,7 +90,7 @@ export function mount(element: HTMLElement, initialLang: Language) {
   shadowRoot.appendChild(mdiStyle)
   document.head.appendChild(mdiFontStyle)
 
-  // 5. Create Vue mount point
+  // 5. Create Vue mount point and a fresh Vuetify instance so remounts regenerate theme styles
   const mountPoint = document.createElement('div')
   mountPoint.className = 'vue-remote-root'
 
@@ -107,6 +111,9 @@ export function mount(element: HTMLElement, initialLang: Language) {
     },
   })
 
+  document.getElementById(themeStylesheetId)?.remove()
+
+  const vuetify = createRemoteVuetify()
   const app = createApp(Root)
 
   app.use(vuetify)
@@ -118,14 +125,11 @@ export function mount(element: HTMLElement, initialLang: Language) {
   colorScheme.addEventListener('change', updateColorScheme)
   app.mount(mountPoint)
 
-  // 6. Move Vuetify's runtime theme stylesheet
-  // from document.head into this Shadow DOM.
-  const themeStyle = document.getElementById('vue-remote-theme')
+  // 6. Move Vuetify's runtime theme stylesheet from document.head into this Shadow DOM
+  const themeStyle = document.getElementById(themeStylesheetId)
 
   if (themeStyle) {
     shadowRoot.appendChild(themeStyle)
-  } else {
-    console.warn('Vuetify theme stylesheet was not found.')
   }
 
   return {
@@ -137,7 +141,8 @@ export function mount(element: HTMLElement, initialLang: Language) {
       app.unmount()
       colorScheme.removeEventListener('change', updateColorScheme)
       mdiFontStyle.remove()
-      shadowRoot.innerHTML = ''
+      document.getElementById(themeStylesheetId)?.remove()
+      shadowRoot.replaceChildren()
     },
   }
 }

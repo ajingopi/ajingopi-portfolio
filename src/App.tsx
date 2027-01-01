@@ -4,29 +4,40 @@ import {
   SiAngular,
   SiBootstrap,
   SiClaude,
+  SiEslint,
   SiFigma,
   SiGit,
   SiGithub,
+  SiGithubactions,
   SiGithubcopilot,
+  SiGithubpages,
+  SiGoogleanalytics,
   SiGooglegemini,
   SiJest,
   SiJira,
   SiMongodb,
   SiMui,
   SiNextdotjs,
+  SiNgrx,
   SiNodedotjs,
   SiNuxt,
   SiOpenai,
+  SiOxc,
+  SiPrettier,
   SiPython,
   SiRadixui,
   SiReact,
   SiShadcnui,
   SiTailwindcss,
+  SiTestinglibrary,
   SiTypescript,
   SiUbuntu,
   SiV0,
+  SiVercel,
   SiVite,
+  SiVitest,
   SiVuedotjs,
+  SiVuetify,
 } from 'react-icons/si'
 import { BiLogoVuejs } from 'react-icons/bi'
 
@@ -46,6 +57,7 @@ import {
   GraduationCap,
   Kanban,
   Languages,
+  Layers,
   Mail,
   MapPin,
   Menu,
@@ -53,6 +65,7 @@ import {
   Palette,
   Phone,
   Settings,
+  ShieldCheck,
   Sparkles,
   Target,
   Terminal,
@@ -155,29 +168,56 @@ type SkillItem = {
 
 const coreFrameworkItems: readonly SkillItem[] = [
   { name: 'React', icon: SiReact, colorClass: 'text-sky-500 dark:text-sky-400' },
-  { name: 'Vue 2', icon: SiVuedotjs, colorClass: 'text-emerald-600 dark:text-emerald-400' },
+  { name: 'Vue 2 / 3', icon: SiVuedotjs, colorClass: 'text-emerald-600 dark:text-emerald-400' },
   { name: 'Angular', icon: SiAngular, colorClass: 'text-red-600 dark:text-red-400' },
   { name: 'TypeScript', icon: SiTypescript, colorClass: 'text-blue-600 dark:text-blue-400' },
-  { name: 'Jest', icon: SiJest, colorClass: 'text-rose-600 dark:text-rose-400' },
   { name: 'Next.js', icon: SiNextdotjs, colorClass: 'text-slate-900 dark:text-slate-100' },
   { name: 'Nuxt', icon: SiNuxt, colorClass: 'text-emerald-500 dark:text-emerald-400' },
   { name: 'Vite', icon: SiVite, colorClass: 'text-violet-600 dark:text-violet-400' },
+  { name: 'Module Federation', icon: Boxes, colorClass: 'text-indigo-600 dark:text-indigo-400' },
+  { name: 'NgRx', icon: SiNgrx, colorClass: 'text-purple-600 dark:text-purple-400' },
+  { name: 'Vitest', icon: SiVitest, colorClass: 'text-lime-600 dark:text-lime-400' },
+  { name: 'Jest', icon: SiJest, colorClass: 'text-rose-600 dark:text-rose-400' },
+  { name: 'Testing Library', icon: SiTestinglibrary, colorClass: 'text-red-500 dark:text-red-400' },
 ]
 
 const uiDesignItems: readonly SkillItem[] = [
-  { name: 'Bootstrap', icon: SiBootstrap, colorClass: 'text-purple-600 dark:text-purple-400' },
   { name: 'Tailwind CSS', icon: SiTailwindcss, colorClass: 'text-cyan-500 dark:text-cyan-400' },
   { name: 'MUI', icon: SiMui, colorClass: 'text-blue-600 dark:text-blue-400' },
+  { name: 'Vuetify', icon: SiVuetify, colorClass: 'text-sky-500 dark:text-sky-400' },
+  { name: 'Angular Material', icon: SiAngular, colorClass: 'text-red-600 dark:text-red-400' },
   { name: 'Shadcn UI', icon: SiShadcnui, colorClass: 'text-slate-900 dark:text-slate-100' },
   { name: 'Radix UI', icon: SiRadixui, colorClass: 'text-slate-900 dark:text-slate-100' },
+  { name: 'Bootstrap', icon: SiBootstrap, colorClass: 'text-purple-600 dark:text-purple-400' },
+  {
+    name: 'Shadow DOM & Design Tokens',
+    icon: Layers,
+    colorClass: 'text-blue-600 dark:text-blue-400',
+  },
   { name: 'Figma', icon: SiFigma, colorClass: 'text-orange-500 dark:text-orange-400' },
 ]
 
 const engineeringItems: readonly SkillItem[] = [
-  { name: 'Kanban', icon: Kanban, colorClass: 'text-blue-600 dark:text-blue-400' },
-  { name: 'JIRA', icon: SiJira, colorClass: 'text-blue-600 dark:text-blue-400' },
   { name: 'Git', icon: SiGit, colorClass: 'text-orange-600 dark:text-orange-400' },
   { name: 'GitHub', icon: SiGithub, colorClass: 'text-slate-900 dark:text-slate-100' },
+  {
+    name: 'GitHub Actions',
+    icon: SiGithubactions,
+    colorClass: 'text-blue-600 dark:text-blue-400',
+  },
+  { name: 'ESLint', icon: SiEslint, colorClass: 'text-indigo-600 dark:text-indigo-400' },
+  { name: 'Oxlint / Oxfmt', icon: SiOxc, colorClass: 'text-teal-600 dark:text-teal-400' },
+  { name: 'Prettier', icon: SiPrettier, colorClass: 'text-amber-500 dark:text-amber-400' },
+  { name: 'Husky', icon: ShieldCheck, colorClass: 'text-emerald-600 dark:text-emerald-400' },
+  { name: 'Vercel', icon: SiVercel, colorClass: 'text-slate-900 dark:text-slate-100' },
+  { name: 'GitHub Pages', icon: SiGithubpages, colorClass: 'text-slate-700 dark:text-slate-200' },
+  {
+    name: 'Google Analytics (GA4)',
+    icon: SiGoogleanalytics,
+    colorClass: 'text-amber-600 dark:text-amber-400',
+  },
+  { name: 'Kanban', icon: Kanban, colorClass: 'text-blue-600 dark:text-blue-400' },
+  { name: 'JIRA', icon: SiJira, colorClass: 'text-blue-600 dark:text-blue-400' },
   { name: 'Browserstack', icon: Globe, colorClass: 'text-amber-600 dark:text-amber-400' },
   { name: 'Ubuntu', icon: SiUbuntu, colorClass: 'text-orange-600 dark:text-orange-400' },
 ]
@@ -599,6 +639,7 @@ const ProfileSidebar = ({ lang, sendGaEvent }: ProfileSidebarProps) => {
       <a
         href={lang === 'DE' ? myCV_DE : myCV}
         target="_blank"
+        rel="noopener noreferrer"
         download
         onClick={() => sendGaEvent('CV', 'Download', `CV ${lang}`)}
         aria-label={`Download CV (${lang})`}
@@ -863,6 +904,10 @@ export default function Portfolio() {
   useEffect(() => {
     GA.send({ hitType: 'pageview', page: window.location.pathname + window.location.search })
   }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = lang.toLowerCase()
+  }, [lang])
 
   const sendGaEvent = (category: string, action: string, label: string) => {
     GA.event({ category, action, label })

@@ -1,6 +1,5 @@
 import { createApp } from 'vue'
 import { createVuetify } from 'vuetify'
-import { createPinia } from 'pinia'
 import { VApp, VAvatar, VBtn, VCard, VIcon, VMain } from 'vuetify/components'
 
 import 'vuetify/styles'
@@ -39,7 +38,4 @@ colorScheme.addEventListener('change', updateColorScheme)
 const app = createApp(App)
 
 app.use(vuetify)
-
-app.use(createPinia())
-
 app.mount('#app')

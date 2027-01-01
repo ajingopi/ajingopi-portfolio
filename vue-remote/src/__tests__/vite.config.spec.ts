@@ -57,6 +57,12 @@ describe('vue-remote vite.config federation settings', () => {
       isPreview: false,
     })
     expect(prodConfig.base).toBe('/ajingopi-portfolio/vue-remote/')
+    const prodPluginNames = (prodConfig.plugins ?? [])
+      .flat()
+      .map((plugin) =>
+        plugin && typeof plugin === 'object' && 'name' in plugin ? plugin.name : '',
+      )
+    expect(prodPluginNames.some((name) => name.includes('vue-devtools'))).toBe(false)
 
     loadEnvMock.mockReturnValue({
       VITE_BASE_PATH: '/preview/vue-remote/',

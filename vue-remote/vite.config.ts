@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
         autoImport: true,
         styles: 'none',
       }),
-      vueDevTools(),
+      ...(isDevelopment ? [vueDevTools()] : []),
       federation({
         name: 'vue_remote',
         filename: 'remoteEntry.js',
