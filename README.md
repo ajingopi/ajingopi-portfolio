@@ -96,30 +96,33 @@ match the deployed Vue `remoteEntry.js`.
   for both the host and Vue remote.
 - `npm run test:integration` runs the host integration test suite
   (`src/__tests__/integration/*.integration.test.{ts,tsx}`) using `vitest.integration.config.ts`.
+- `npm run test:e2e` runs the Playwright Chromium E2E suite (`e2e/*.spec.ts`)
+  against a local production preview of the host and remotes (`npm run test:e2e:ui`
+  opens interactive UI mode; `npm run test:e2e:report` opens the HTML report).
 - `npm run validate` runs formatting, lint, TypeScript checks, unit tests for
   both apps, and host integration tests.
 - `npm run verify:dist` verifies the built `dist/` bundle graph and serves it
   locally to confirm zero 404s on host or Vue remote chunks.
 - `npm run build`, `npm run build:vue`, and `npm run build:all` run validation
-  before building. `npm run build:all` and `npm run deploy` automatically block
-  deployment if `verify:dist` fails.
-- Husky runs `npm run validate` before commits and pushes. The hooks are
-  installed by `npm install`.
-- GitHub Actions runs `npm run build:all` (validation, build, copy, and
-  `verify:dist`) on pushes and pull requests to `main`. To block unvalidated
-  changes from reaching `main`, require pull requests and the
-  `Quality checks / validate-build` status check in branch protection, and
-  restrict direct pushes in GitHub settings.
+  before building. `npm run build:all` automatically fails if `verify:dist` fails.
+- Husky runs `npm run validate` (without E2E to keep commits fast) before commits
+  and pushes. The hooks are installed by `npm install`.
+- GitHub Actions (`.github/workflows/quality.yml`) runs `validate-build`
+  (`npm run build:all`) and `e2e` (`npm run test:e2e` in Chromium) on every pull
+  request and push to `main`. Require both `Quality checks / validate-build` and
+  `Quality checks / e2e` in branch protection rules to block unvalidated merges.
 
 ## Deploy
 
-- Always deploy using `npm run deploy` (for GitHub Pages) or `npm run build:all`
-  (for other static hosts). Do not deploy using `npm run build` alone, because
-  that skips building `vue-remote`, computing `VITE_VUE_REMOTE_VERSION`, copying
-  `dist/vue-remote`, and running `verify:dist`.
-- For GitHub Pages:
-  - Run `npm run deploy` (runs `npm run build:all` including `verify:dist`, then publishes `dist/` with `gh-pages -d dist --dotfiles` to https://ajingopi.github.io/ajingopi-portfolio/).
-  - `.nojekyll` is included so GitHub Pages serves underscore-prefixed Module Federation runtime assets.
+- GitHub Pages deployment is automated in `.github/workflows/quality.yml`: every
+  merge/push to `main` (or manual `workflow_dispatch`) runs `validate-build` and
+  `e2e` first, and deploys the verified `dist/` artifact to
+  https://ajingopi.github.io/ajingopi-portfolio/ via `actions/deploy-pages` only
+  when both jobs pass.
+- Set `VITE_GA_MEASUREMENT_ID` in GitHub Repository Variables so production
+  builds in GitHub Actions initialize Google Analytics (GA4).
+- `.nojekyll` is included so GitHub Pages serves underscore-prefixed Module
+  Federation runtime assets.
 - For other static-hosting platforms (Netlify, Vercel, Cloudflare Pages):
   - Build command: `npm run build:all`
   - Output directory: `dist`

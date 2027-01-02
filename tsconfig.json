@@ -20,7 +20,9 @@
   },
   "include": [
     "src",
+    "e2e",
     "eslint.config.ts",
+    "playwright.config.ts",
     "vite.config.ts",
     "vitest.config.ts",
     "vitest.integration.config.ts"
